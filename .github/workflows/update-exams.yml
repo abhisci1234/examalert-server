@@ -16,6 +16,9 @@ permissions:
 
 jobs:
   update:
+    concurrency:
+      group: examalert-data-update
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,6 +39,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/exams.json
             git commit -m "Automated government exam notice update"
+            git pull --rebase origin main
             git push
           else
             echo "No exam data changes."
