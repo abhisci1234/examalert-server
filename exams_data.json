@@ -1,0 +1,20 @@
+[
+ {"id":"upsc-nda-1-2027","name":"UPSC NDA & NA (I) 2027","org":"UPSC","category":"Defence","last_date":"2026-12-22T18:00:00+05:30","official_site":"https://upsconline.nic.in","notice_page":"https://www.upsc.gov.in/active-examinations/","confidence":"official"},
+ {"id":"upsc-cds-1-2027","name":"UPSC CDS (I) 2027","org":"UPSC","category":"Defence","last_date":"2026-12-22T18:00:00+05:30","official_site":"https://upsconline.nic.in","notice_page":"https://www.upsc.gov.in/active-examinations/","confidence":"official"},
+ {"id":"cisf-ac-ldce-2027","name":"CISF AC(EXE) LDCE-2027","org":"UPSC","category":"Defence","last_date":"2026-12-15T18:00:00+05:30","official_site":"https://upsconline.nic.in","notice_page":"https://www.upsc.gov.in/active-examinations/","confidence":"official"},
+ {"id":"goa-tet","name":"Goa TET","org":"Goa Board","category":"Teaching","last_date":"2026-12-15T16:00:00+05:30","official_site":"https://www.gbshse.in","confidence":"portal"},
+ {"id":"gsssb-lab-tech-472","name":"GSSSB Laboratory Technician (Advt 472/202627, 227 posts)","org":"GSSSB","category":"Gujarat","last_date":"2026-12-15T23:59:00+05:30","official_site":"https://ojas.gujarat.gov.in","confidence":"portal"},
+ {"id":"uppsc-pcs-2026","name":"UPPSC PCS 2026","org":"UPPSC","category":"State PSC","last_date":"2026-12-21T23:59:00+05:30","official_site":"https://uppsc.up.nic.in","confidence":"single-source"},
+ {"id":"rites-am-elec","name":"RITES Assistant Manager (Electrical)","org":"RITES","category":"PSU","last_date":"2026-12-22T23:59:00+05:30","official_site":"https://www.rites.com","confidence":"portal"},
+ {"id":"bpsc-16-2026","name":"BPSC Advt 16/2026","org":"BPSC","category":"State PSC","last_date":"2026-12-31T23:59:00+05:30","official_site":"https://www.bpsc.bihar.gov.in","confidence":"portal"},
+ {"id":"bpsc-17-21-2026","name":"BPSC Advt 17–21/2026","org":"BPSC","category":"State PSC","last_date":"2027-01-12T23:59:00+05:30","official_site":"https://www.bpsc.bihar.gov.in","confidence":"portal"},
+ {"id":"bpsc-assoc-prof","name":"BPSC Associate Professor (12 posts)","org":"BPSC","category":"Teaching","last_date":"2027-01-22T23:59:00+05:30","official_site":"https://www.bpsc.bihar.gov.in","confidence":"portal"},
+ {"id":"upprpb-constable-2026","name":"UPPRPB Police Constable (2,954 posts)","org":"UP Police Recruitment Board","category":"Police","last_date":"2027-01-10T23:59:00+05:30","official_site":"https://uppbpb.gov.in","confidence":"portal"},
+ {"id":"ukssc-graduate-293","name":"UKSSSC Graduate Level (293 posts)","org":"UKSSSC","category":"State SSB","last_date":"2027-01-10T23:59:00+05:30","official_site":"https://sssc.uk.gov.in","confidence":"portal"},
+ {"id":"ukssc-draftsman-186","name":"UKSSSC Draftsman (186 posts)","org":"UKSSSC","category":"State SSB","last_date":"2027-01-07T23:59:00+05:30","official_site":"https://sssc.uk.gov.in","confidence":"portal"},
+ {"id":"er-sports-quota","name":"Eastern Railway Sports Quota (60 posts)","org":"Indian Railways","category":"Railway","last_date":"2027-01-08T18:00:00+05:30","official_site":"https://er.indianrailways.gov.in","confidence":"portal"},
+ {"id":"nit-ap-faculty","name":"NIT Andhra Pradesh Faculty (104 posts)","org":"NIT AP","category":"Teaching","last_date":"2027-01-10T23:59:00+05:30","official_site":"https://www.nitandhra.ac.in","confidence":"portal"},
+ {"id":"lhmc-jr-sr","name":"LHMC Delhi Junior/Senior Resident (215 posts)","org":"LHMC","category":"Medical","last_date":"2027-01-05T23:59:00+05:30","official_site":"https://lhmc-hosp.gov.in","confidence":"portal"},
+ {"id":"aiims-bibinagar-faculty","name":"AIIMS Bibinagar Group-A Faculty (51 posts)","org":"AIIMS Bibinagar","category":"Medical","last_date":"2027-01-08T23:59:00+05:30","official_site":"https://aiimsbibinagar.edu.in","confidence":"portal"},
+ {"id":"sfio-2027","name":"SFIO Joint/Deputy Director etc. (42 posts, offline)","org":"SFIO","category":"Central Govt","last_date":"2027-01-20T23:59:00+05:30","official_site":"https://sfio.gov.in","confidence":"portal"}
+]
