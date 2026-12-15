@@ -39,24 +39,33 @@ SOURCES = [
     ("Teaching", "CBSE", "https://www.cbse.gov.in/cbsenew/recruitment.html", "cbse.gov.in"),
 ]
 
-DATE_PATTERNS = [
-    # Only extract a closing date when the page explicitly labels it as such.
-    re.compile(r"(?:last date|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on)\\D{0,35}(\\d{1,2}[./ -](?:\\d{1,2}|[A-Za-z]{3,9})[./ ,-]\\d{2,4})", re.I),
-]
+START_DATE_RE = re.compile(
+    r"(?:application(?:s)? (?:open|start|commence)(?:s|d)?|opening date|start date|registration (?:start|opens?)|apply online from)\\D{0,40}("
+    r"\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s*,?\\s*\\d{4}|"
+    r"\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})", re.I
+)
+END_DATE_RE = re.compile(
+    r"(?:last date(?: for (?:submission|application))?|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on|last date to apply)\\D{0,40}("
+    r"\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s*,?\\s*\\d{4}|"
+    r"\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})", re.I
+)
+DATE_FORMATS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y"]
 FORMATS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%b-%Y", "%d %B, %Y"]
 
-def parse_date(text):
-    for pat in DATE_PATTERNS:
-        for m in pat.finditer(text or ""):
-            raw = re.sub(r"\s+", " ", m.group(1)).strip().replace(",", "")
-            for fmt in FORMATS:
-                try:
-                    dt = datetime.strptime(raw, fmt).date()
-                    if date(2024, 1, 1) <= dt <= date(2032, 12, 31):
-                        return dt.isoformat()
-                except ValueError:
-                    pass
+def parse_labeled_date(pattern, text):
+    match = pattern.search(text or "")
+    if not match:
+        return None
+    raw = re.sub(r"\\s+", " ", match.group(1)).strip().replace(",", "")
+    for fmt in DATE_FORMATS:
+        try:
+            parsed = datetime.strptime(raw, fmt).date()
+            if date(2024, 1, 1) <= parsed <= date(2035, 12, 31):
+                return parsed.isoformat()
+        except ValueError:
+            continue
     return None
+
 
 def category_for(base, title):
     t = title.lower()
@@ -91,7 +100,10 @@ def main():
             fresh = verified and datetime.fromisoformat(verified.replace("Z", "+00:00")) >= cutoff
         except (TypeError, ValueError):
             fresh = False
-        if fresh and not IGNORE.search(title) and safe_url(url, urlparse(url).hostname or ""):
+        if (fresh and item.get("startDate") and item.get("lastDate")
+                and not IGNORE.search(title)
+                and safe_url(url, urlparse(url).hostname or "")
+                and date.fromisoformat(item["startDate"]) <= TODAY <= date.fromisoformat(item["lastDate"])):
             found[url] = item
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -110,21 +122,30 @@ def main():
                 url = urljoin(response.url, a["href"].strip())
                 if not safe_url(url, domain):
                     continue
+                # Read the containing table row/list item where dates are printed.
+                node = a
                 context = title
-                parent = a.parent
-                if parent:
-                    context += " " + parent.get_text(" ", strip=True)
+                for _ in range(5):
+                    if node.parent is None:
+                        break
+                    node = node.parent
+                    context = node.get_text(" ", strip=True)
+                    if node.name in ("tr", "li"):
+                        break
                 if not re.search(r"recruit|vacanc|advertisement|application|apply online|exam|selection", context, re.I):
                     continue
-                last_date = parse_date(context)
-                if last_date and date.fromisoformat(last_date) < TODAY:
+                start_date = parse_labeled_date(START_DATE_RE, context)
+                last_date = parse_labeled_date(END_DATE_RE, context)
+                if not start_date or not last_date:
+                    continue
+                if not (date.fromisoformat(start_date) <= TODAY <= date.fromisoformat(last_date)):
                     continue
                 # Only explicitly observed information is populated; do not infer vacancy counts or eligibility.
                 item = {
                     "name": title[:180],
                     "org": org,
                     "category": category_for(category, title),
-                    "startDate": None,
+                    "startDate": start_date,
                     "lastDate": last_date,
                     "examDate": None,
                     "vacancies": "",
@@ -139,11 +160,12 @@ def main():
             print(f"Source unavailable: {page_url}: {exc}")
     # Keep the most recently discovered official links; remove duplicate URLs and stale expired notices.
     exams = list(found.values())
-    exams = [e for e in exams if not e.get("lastDate") or date.fromisoformat(e["lastDate"]) >= TODAY]
+    exams = [e for e in exams if e.get("startDate") and e.get("lastDate") and date.fromisoformat(e["startDate"]) <= TODAY <= date.fromisoformat(e["lastDate"])]
     exams.sort(key=lambda e: (e.get("lastDate") or "9999-12-31", e.get("name", "").lower()))
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "sourceCount": scanned,
+        "verifiedOpenCount": len(exams),
         "exams": exams[:250]
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
