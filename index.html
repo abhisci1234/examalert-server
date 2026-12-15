@@ -157,9 +157,13 @@ function renderList(){
 
 function clean(arr){
  const ok=new Set(CATS);
- return arr.filter(e=>e&&e.name).map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate||null,lastDate:e.lastDate||null,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url||""}))
- .filter(e=>{const n=dleft(e.lastDate);return n==null||n>=0})
- .sort((a,b)=>(a.lastDate||"9999").localeCompare(b.lastDate||"9999"))
+ const hosts=["gov.in","nic.in","ibps.in","sbi.co.in","joinindianarmy.nic.in","joinindiannavy.gov.in","cdac.in"];
+ const official=u=>{try{const h=new URL(u).hostname.toLowerCase();return u.startsWith("https://")&&hosts.some(d=>h===d||h.endsWith("."+d))}catch(e){return false}};
+ const today=new Date();today.setHours(0,0,0,0);
+ return arr.filter(e=>e&&e.name&&e.startDate&&e.lastDate&&official(e.url))
+ .map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate,lastDate:e.lastDate,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url}))
+ .filter(e=>{const start=new Date(e.startDate+"T00:00:00"),end=new Date(e.lastDate+"T23:59:59");return !isNaN(start)&&!isNaN(end)&&start<=today&&today<=end})
+ .sort((a,b)=>a.lastDate.localeCompare(b.lastDate))
 }
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),all:state.all}))}catch(e){}}
@@ -176,7 +180,7 @@ async function refresh(){
   state.all=clean(arr);state.at=payload.updatedAt?Date.parse(payload.updatedAt):Date.now();
   save();
   const when=payload.updatedAt?new Date(payload.updatedAt).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"not yet run";
-  s.textContent="Official portal scan: "+(payload.sourceCount||0)+" sources · Last data update: "+when+" · "+state.all.length+" notices";
+  s.textContent="Official portal scan: "+(payload.sourceCount||0)+" sources · Last data update: "+when+" · "+state.all.length+" verified open applications";
  }catch(err){
   s.textContent="Live data is temporarily unavailable. "+(state.all.length?"Showing your last saved results.":"Please use the official portals below.");
  }
