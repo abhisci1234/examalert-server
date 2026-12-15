@@ -1,5 +1,19 @@
 {
-  "updatedAt": null,
-  "sourceCount": 0,
-  "exams": []
+  "updatedAt": "2026-12-15T08:41:32.097635+00:00",
+  "sourceCount": 3,
+  "exams": [
+    {
+      "name": "Duplicate Certificate and Marksheet of CTET Examination upto 2016",
+      "org": "CTET",
+      "category": "Teaching",
+      "startDate": null,
+      "lastDate": null,
+      "examDate": null,
+      "vacancies": "",
+      "qualification": "",
+      "url": "https://ctet.nic.in/duplicate-marks-sheet-and-certificate/",
+      "source": "https://ctet.nic.in/",
+      "verifiedAt": "2026-12-15T08:40:59.179868+00:00"
+    }
+  ]
 }
