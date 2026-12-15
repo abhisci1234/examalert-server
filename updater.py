@@ -18,7 +18,7 @@ TODAY = date.today()
 HEADERS = {"User-Agent": "ExamAlertIndiaBot/1.0 (+https://github.com/abhisci1234/examalert-server)"}
 TIMEOUT = 25
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
-IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\\s+(?:certificate|marksheet|mark\\s+sheet)", re.I)
+IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\s+(?:certificate|marksheet|mark\s+sheet)", re.I)
 SOURCES = [
     ("UPSC", "UPSC", "https://upsc.gov.in/whats-new", "upsc.gov.in"),
     ("SSC", "SSC", "https://ssc.gov.in/for-others/notice-board", "ssc.gov.in"),
@@ -37,9 +37,8 @@ SOURCES = [
 ]
 
 DATE_PATTERNS = [
-    re.compile(r"(?:last date|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on)\D{0,35}(\d{1,2}[./ -](?:\d{1,2}|[A-Za-z]{3,9})[./ ,-]\d{2,4})", re.I),
-    re.compile(r"(\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4})", re.I),
-    re.compile(r"(\d{1,2}[./-]\d{1,2}[./-]\d{4})"),
+    # Only extract a closing date when the page explicitly labels it as such.
+    re.compile(r"(?:last date|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on)\\D{0,35}(\\d{1,2}[./ -](?:\\d{1,2}|[A-Za-z]{3,9})[./ ,-]\\d{2,4})", re.I),
 ]
 FORMATS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%b-%Y", "%d %B, %Y"]
 
@@ -78,7 +77,19 @@ def main():
             old = {x.get("url"): x for x in json.loads(OUT.read_text()).get("exams", []) if x.get("url")}
         except Exception:
             old = {}
-    found = dict(old)
+    # Keep recent notices briefly when a portal omits dates, but never preserve
+    # known non-recruitment pages or stale links indefinitely.
+    cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+    found = {}
+    for url, item in old.items():
+        title = str(item.get("name", ""))
+        verified = item.get("verifiedAt")
+        try:
+            fresh = verified and datetime.fromisoformat(verified.replace("Z", "+00:00")) >= cutoff
+        except (TypeError, ValueError):
+            fresh = False
+        if fresh and not IGNORE.search(title) and safe_url(url, urlparse(url).hostname or ""):
+            found[url] = item
     session = requests.Session()
     session.headers.update(HEADERS)
     scanned = 0
