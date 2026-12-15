@@ -18,7 +18,7 @@ TODAY = date.today()
 HEADERS = {"User-Agent": "ExamAlertIndiaBot/1.0 (+https://github.com/abhisci1234/examalert-server)"}
 TIMEOUT = 25
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
-IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report", re.I)
+IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\\s+(?:certificate|marksheet|mark\\s+sheet)", re.I)
 SOURCES = [
     ("UPSC", "UPSC", "https://upsc.gov.in/whats-new", "upsc.gov.in"),
     ("SSC", "SSC", "https://ssc.gov.in/for-others/notice-board", "ssc.gov.in"),
