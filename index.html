@@ -157,11 +157,16 @@ function renderList(){
 
 function clean(arr){
  const ok=new Set(CATS);
- const hosts=["gov.in","nic.in","ibps.in","sbi.co.in","joinindianarmy.nic.in","joinindiannavy.gov.in","cdac.in"];
- const official=u=>{try{const h=new URL(u).hostname.toLowerCase();return u.startsWith("https://")&&hosts.some(d=>h===d||h.endsWith("."+d))}catch(e){return false}};
+ const approvedNonGov=["ibps.in","sbi.co.in","joinindianarmy.nic.in","joinindiannavy.gov.in","cdac.in"];
+ const hostOf=u=>{try{return new URL(u).hostname.toLowerCase()}catch(e){return ""}};
+ const officialHost=h=>!!h&&(h==="gov.in"||h.endsWith(".gov.in")||h==="nic.in"||h.endsWith(".nic.in")||approvedNonGov.some(d=>h===d||h.endsWith("."+d)));
+ const officialRecord=e=>{
+  const target=hostOf(e.url),source=hostOf(e.source||"");
+  return String(e.url||"").startsWith("https://")&&officialHost(target)&&officialHost(source);
+ };
  const today=new Date();today.setHours(0,0,0,0);
- return arr.filter(e=>e&&e.name&&e.startDate&&e.lastDate&&official(e.url))
- .map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate,lastDate:e.lastDate,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url}))
+ return arr.filter(e=>e&&e.name&&e.startDate&&e.lastDate&&officialRecord(e))
+ .map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate,lastDate:e.lastDate,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url,source:e.source||""}))
  .filter(e=>{const start=new Date(e.startDate+"T00:00:00"),end=new Date(e.lastDate+"T23:59:59");return !isNaN(start)&&!isNaN(end)&&start<=today&&today<=end})
  .sort((a,b)=>a.lastDate.localeCompare(b.lastDate))
 }
