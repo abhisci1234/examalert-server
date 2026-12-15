@@ -40,14 +40,14 @@ SOURCES = [
 ]
 
 START_DATE_RE = re.compile(
-    r"(?:application(?:s)? (?:open|start|commence)(?:s|d)?|opening date|start date|registration (?:start|opens?)|apply online from)\\D{0,40}("
-    r"\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s*,?\\s*\\d{4}|"
-    r"\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})", re.I
+    r"(?:application(?:s)? (?:open|start|commence)(?:s|d)?|opening date|start date|registration (?:start|opens?)|apply online from)\D{0,40}("
+    r"\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s*,?\s*\d{4}|"
+    r"\d{1,2}[./-]\d{1,2}[./-]\d{4})", re.I
 )
 END_DATE_RE = re.compile(
-    r"(?:last date(?: for (?:submission|application))?|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on|last date to apply)\\D{0,40}("
-    r"\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s*,?\\s*\\d{4}|"
-    r"\\d{1,2}[./-]\\d{1,2}[./-]\\d{4})", re.I
+    r"(?:last date(?: for (?:submission|application))?|closing date|apply(?:ing)? till|applications? close(?:s)?(?: on)?|closing on|last date to apply)\D{0,40}("
+    r"\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s*,?\s*\d{4}|"
+    r"\d{1,2}[./-]\d{1,2}[./-]\d{4})", re.I
 )
 DATE_FORMATS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y"]
 FORMATS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%b-%Y", "%d %B, %Y"]
