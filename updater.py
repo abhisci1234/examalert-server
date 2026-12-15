@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "exams.json"
 TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 HEADERS = {"User-Agent": "ExamAlertIndiaBot/1.0 (+https://github.com/abhisci1234/examalert-server)"}
-TIMEOUT = 25
+TIMEOUT = 8
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
 IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\s+(?:certificate|marksheet|mark\s+sheet)", re.I)
 SOURCES = [
@@ -203,7 +203,7 @@ def main():
                     "verifiedAt": datetime.now(timezone.utc).isoformat()
                 }
                 found[url] = item
-            time.sleep(1)
+            time.sleep(0.15)
         except Exception as exc:
             print(f"Source unavailable: {page_url}: {exc}")
     # Keep the most recently discovered official links; remove duplicate URLs and stale expired notices.
