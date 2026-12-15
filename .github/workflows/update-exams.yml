@@ -1,6 +1,12 @@
 name: Update government exam notices
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "updater.py"
+      - "requirements.txt"
+      - ".github/workflows/update-exams.yml"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
