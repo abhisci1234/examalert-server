@@ -6,7 +6,10 @@ Dates are extracted only when explicitly printed on the page; unknown dates stay
 """
 from __future__ import annotations
 import json, re, time
+from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+from pypdf import PdfReader
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests
@@ -14,29 +17,56 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "exams.json"
-TODAY = date.today()
+TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 HEADERS = {"User-Agent": "ExamAlertIndiaBot/1.0 (+https://github.com/abhisci1234/examalert-server)"}
 TIMEOUT = 25
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
 IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\s+(?:certificate|marksheet|mark\s+sheet)", re.I)
 SOURCES = [
-    # Dedicated examination and recruitment pages are more useful than generic homepages.
-    ("UPSC", "UPSC", "https://cms.upsc.gov.in/exam-notification/", "cms.upsc.gov.in"),
-    ("UPSC", "UPSC Recruitment", "https://cms.upsc.gov.in/advertisements/", "cms.upsc.gov.in"),
-    ("SSC", "SSC", "https://ssc.gov.in/home/notice-board", "ssc.gov.in"),
+    # National recruitment and examination authorities.
+    ("UPSC", "UPSC examinations", "https://upsc.gov.in/recruitment", "upsc.gov.in"),
+    ("UPSC", "UPSC examination notices", "https://upsc.gov.in/examinations", "upsc.gov.in"),
+    ("UPSC", "UPSC recruitment", "https://upsc.gov.in/recruitment/recruitment-advertisements", "upsc.gov.in"),
+    ("SSC", "Staff Selection Commission", "https://ssc.gov.in/for-candidates", "ssc.gov.in"),
     ("Railway", "Railway Recruitment Boards", "https://www.rrbcdg.gov.in/", "rrbcdg.gov.in"),
-    ("Banking", "IBPS PO/MT", "https://www.ibps.in/index.php/management-trainees-xvi/", "ibps.in"),
-    ("Banking", "IBPS Clerk", "https://www.ibps.in/index.php/clerical-cadre-xvi/", "ibps.in"),
-    ("Banking", "IBPS RRB", "https://www.ibps.in/index.php/rural-bank-xv/", "ibps.in"),
-    ("Banking", "SBI Careers", "https://sbi.co.in/web/careers/current-openings", "sbi.co.in"),
+    ("Railway", "Railway Recruitment Board Mumbai", "https://www.rrbmumbai.gov.in/", "rrbmumbai.gov.in"),
+    ("Railway", "Railway Recruitment Board Chennai", "https://www.rrbchennai.gov.in/", "rrbchennai.gov.in"),
+    ("Banking", "IBPS", "https://www.ibps.in/", "ibps.in"),
+    ("Banking", "State Bank of India Careers", "https://sbi.co.in/web/careers/current-openings", "sbi.co.in"),
+    ("Banking", "Reserve Bank of India", "https://opportunities.rbi.org.in/", "rbi.org.in"),
     ("Gujarat", "GPSC", "https://gpsc.gujarat.gov.in/Advertisement", "gpsc.gujarat.gov.in"),
     ("Gujarat", "OJAS Gujarat", "https://ojas.gujarat.gov.in/AdvtList.aspx?type=curr", "ojas.gujarat.gov.in"),
-    ("Other", "NTA", "https://www.nta.ac.in/", "nta.ac.in"),
+    ("Other", "National Testing Agency", "https://www.nta.ac.in/", "nta.ac.in"),
     ("Teaching", "CTET", "https://ctet.nic.in/", "ctet.nic.in"),
+    ("Teaching", "CBSE recruitment", "https://www.cbse.gov.in/cbsenew/recruitment.html", "cbse.gov.in"),
     ("Defence", "Join Indian Army", "https://joinindianarmy.nic.in/", "joinindianarmy.nic.in"),
     ("Defence", "Indian Navy", "https://www.joinindiannavy.gov.in/en/careers.html", "joinindiannavy.gov.in"),
     ("Defence", "Indian Air Force", "https://agnipathvayu.cdac.in/", "agnipathvayu.cdac.in"),
-    ("Teaching", "CBSE", "https://www.cbse.gov.in/cbsenew/recruitment.html", "cbse.gov.in"),
+    ("Defence", "DRDO RAC", "https://rac.gov.in/", "rac.gov.in"),
+    ("Defence", "DRDO CEPTAM", "https://drdo.gov.in/drdo/careers", "drdo.gov.in"),
+    ("Central Govt", "India Post GDS", "https://indiapostgdsonline.gov.in/", "indiapost.gov.in"),
+    ("Central Govt", "Food Corporation of India", "https://fci.gov.in/", "fci.gov.in"),
+    ("Central Govt", "EPFO", "https://www.epfindia.gov.in/site_en/Recruitments.php", "epfindia.gov.in"),
+    ("Central Govt", "ESIC", "https://www.esic.gov.in/recruitments", "esic.gov.in"),
+    ("Central Govt", "ISRO Careers", "https://www.isro.gov.in/Careers.html", "isro.gov.in"),
+    ("Central Govt", "BARC Careers", "https://www.barc.gov.in/careers.html", "barc.gov.in"),
+    ("Central Govt", "NPCIL Careers", "https://www.npcil.nic.in/content/306_1_Careers.aspx", "npcil.nic.in"),
+    ("Police", "DSSSB", "https://dsssb.delhi.gov.in/", "dsssb.delhi.gov.in"),
+    ("State PSC", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/RecruitmentAds", "rpsc.rajasthan.gov.in"),
+    ("State PSC", "Bihar Public Service Commission", "https://bpsc.bih.nic.in/", "bpsc.bih.nic.in"),
+    ("State PSC", "Uttar Pradesh Public Service Commission", "https://uppsc.up.nic.in/", "uppsc.up.nic.in"),
+    ("State PSC", "Madhya Pradesh Public Service Commission", "https://mppsc.mp.gov.in/", "mppsc.mp.gov.in"),
+    ("State PSC", "Maharashtra Public Service Commission", "https://mpsc.gov.in/adv_notification", "mpsc.gov.in"),
+    ("State PSC", "Uttarakhand Public Service Commission", "https://psc.uk.gov.in/", "psc.uk.gov.in"),
+    ("State PSC", "Tamil Nadu Public Service Commission", "https://www.tnpsc.gov.in/", "tnpsc.gov.in"),
+    ("State PSC", "Kerala Public Service Commission", "https://www.keralapsc.gov.in/", "keralapsc.gov.in"),
+    ("State PSC", "West Bengal Public Service Commission", "https://psc.wb.gov.in/", "psc.wb.gov.in"),
+    ("State PSC", "Odisha Public Service Commission", "https://opsc.gov.in/", "opsc.gov.in"),
+    ("State PSC", "Chhattisgarh Public Service Commission", "https://psc.cg.gov.in/", "psc.cg.gov.in"),
+    ("State PSC", "Jharkhand Public Service Commission", "https://www.jpsc.gov.in/", "jpsc.gov.in"),
+    ("State SSB", "Haryana Staff Selection Commission", "https://www.hssc.gov.in/", "hssc.gov.in"),
+    ("State SSB", "Odisha Staff Selection Commission", "https://ossc.gov.in/", "ossc.gov.in"),
+    ("State SSB", "Odisha Sub-ordinate Staff Selection Commission", "https://www.osssc.gov.in/", "osssc.gov.in"),
 ]
 
 START_DATE_RE = re.compile(
@@ -56,7 +86,7 @@ def parse_labeled_date(pattern, text):
     match = pattern.search(text or "")
     if not match:
         return None
-    raw = re.sub(r"\\s+", " ", match.group(1)).strip().replace(",", "")
+    raw = re.sub(r"\s+", " ", match.group(1)).strip().replace(",", "")
     for fmt in DATE_FORMATS:
         try:
             parsed = datetime.strptime(raw, fmt).date()
@@ -136,6 +166,24 @@ def main():
                     continue
                 start_date = parse_labeled_date(START_DATE_RE, context)
                 last_date = parse_labeled_date(END_DATE_RE, context)
+                # Many authorities publish dates inside the linked PDF rather than the HTML row.
+                # Read only small official-host PDFs; never guess dates from a notice title.
+                if (not start_date or not last_date) and url.lower().split("?")[0].endswith(".pdf"):
+                    try:
+                        pdf_response = session.get(url, timeout=TIMEOUT, stream=True)
+                        pdf_response.raise_for_status()
+                        chunks, total = [], 0
+                        for chunk in pdf_response.iter_content(65536):
+                            total += len(chunk)
+                            if total > 8 * 1024 * 1024:
+                                break
+                            chunks.append(chunk)
+                        if total <= 8 * 1024 * 1024:
+                            pdf_text = " ".join((page.extract_text() or "") for page in PdfReader(BytesIO(b"".join(chunks))).pages[:12])
+                            start_date = parse_labeled_date(START_DATE_RE, pdf_text)
+                            last_date = parse_labeled_date(END_DATE_RE, pdf_text)
+                    except Exception as exc:
+                        print(f"Could not read official notice PDF {url}: {exc}")
                 if not start_date or not last_date:
                     continue
                 if not (date.fromisoformat(start_date) <= TODAY <= date.fromisoformat(last_date)):
