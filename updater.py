@@ -138,16 +138,20 @@ def main():
     session = requests.Session()
     session.headers.update(HEADERS)
     scanned = 0
+    attempted = 0
+    failures = 0
     for category, org, page_url, domain in SOURCES:
+        attempted += 1
         try:
             response = session.get(page_url, timeout=TIMEOUT)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             page_text = soup.get_text(" ", strip=True)
             scanned += 1
+            print(f"OK source: {org} ({page_url})")
             for a in soup.find_all("a", href=True):
                 title = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
-                if len(title) < 12 or len(title) > 180 or not KEYWORDS.search(title) or IGNORE.search(title):
+                if len(title) < 3 or len(title) > 180 or IGNORE.search(title):
                     continue
                 url = urljoin(response.url, a["href"].strip())
                 if not safe_url(url, domain):
@@ -162,7 +166,7 @@ def main():
                     context = node.get_text(" ", strip=True)
                     if node.name in ("tr", "li"):
                         break
-                if not re.search(r"recruit|vacanc|advertisement|application|apply online|exam|selection", context, re.I):
+                if not re.search(r"recruit|vacanc|advertisement|application|apply online|exam|selection|post code|notification|cen[- /]|advt", context, re.I):
                     continue
                 start_date = parse_labeled_date(START_DATE_RE, context)
                 last_date = parse_labeled_date(END_DATE_RE, context)
@@ -205,7 +209,8 @@ def main():
                 found[url] = item
             time.sleep(0.15)
         except Exception as exc:
-            print(f"Source unavailable: {page_url}: {exc}")
+            failures += 1
+            print(f"Source unavailable: {page_url}: {type(exc).__name__}: {exc}")
     # Keep the most recently discovered official links; remove duplicate URLs and stale expired notices.
     exams = list(found.values())
     exams = [e for e in exams if e.get("startDate") and e.get("lastDate") and date.fromisoformat(e["startDate"]) <= TODAY <= date.fromisoformat(e["lastDate"])]
@@ -213,6 +218,8 @@ def main():
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "sourceCount": scanned,
+        "attemptedSourceCount": attempted,
+        "failedSourceCount": failures,
         "verifiedOpenCount": len(exams),
         "exams": exams[:250]
     }
