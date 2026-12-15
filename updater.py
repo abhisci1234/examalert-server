@@ -20,10 +20,14 @@ TIMEOUT = 25
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
 IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\s+(?:certificate|marksheet|mark\s+sheet)", re.I)
 SOURCES = [
-    ("UPSC", "UPSC", "https://upsc.gov.in/whats-new", "upsc.gov.in"),
-    ("SSC", "SSC", "https://ssc.gov.in/for-others/notice-board", "ssc.gov.in"),
-    ("Railway", "Railway Recruitment Boards", "https://indianrailways.gov.in/railwayboard/view_section.jsp?id=0,1,304,366,369", "indianrailways.gov.in"),
-    ("Banking", "IBPS", "https://www.ibps.in/", "ibps.in"),
+    # Dedicated examination and recruitment pages are more useful than generic homepages.
+    ("UPSC", "UPSC", "https://cms.upsc.gov.in/exam-notification/", "cms.upsc.gov.in"),
+    ("UPSC", "UPSC Recruitment", "https://cms.upsc.gov.in/advertisements/", "cms.upsc.gov.in"),
+    ("SSC", "SSC", "https://ssc.gov.in/home/notice-board", "ssc.gov.in"),
+    ("Railway", "Railway Recruitment Boards", "https://www.rrbcdg.gov.in/", "rrbcdg.gov.in"),
+    ("Banking", "IBPS PO/MT", "https://www.ibps.in/index.php/management-trainees-xvi/", "ibps.in"),
+    ("Banking", "IBPS Clerk", "https://www.ibps.in/index.php/clerical-cadre-xvi/", "ibps.in"),
+    ("Banking", "IBPS RRB", "https://www.ibps.in/index.php/rural-bank-xv/", "ibps.in"),
     ("Banking", "SBI Careers", "https://sbi.co.in/web/careers/current-openings", "sbi.co.in"),
     ("Gujarat", "GPSC", "https://gpsc.gujarat.gov.in/Advertisement", "gpsc.gujarat.gov.in"),
     ("Gujarat", "OJAS Gujarat", "https://ojas.gujarat.gov.in/AdvtList.aspx?type=curr", "ojas.gujarat.gov.in"),
@@ -32,7 +36,6 @@ SOURCES = [
     ("Defence", "Join Indian Army", "https://joinindianarmy.nic.in/", "joinindianarmy.nic.in"),
     ("Defence", "Indian Navy", "https://www.joinindiannavy.gov.in/en/careers.html", "joinindiannavy.gov.in"),
     ("Defence", "Indian Air Force", "https://agnipathvayu.cdac.in/", "agnipathvayu.cdac.in"),
-    ("Police", "UPSC CAPF", "https://upsc.gov.in/whats-new", "upsc.gov.in"),
     ("Teaching", "CBSE", "https://www.cbse.gov.in/cbsenew/recruitment.html", "cbse.gov.in"),
 ]
 
