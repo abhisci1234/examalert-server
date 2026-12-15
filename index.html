@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ExamAlert India – Never Miss a Govt Exam Form</title>
-<meta name="claude:search" content="ExamAlert India is a live tracker of government exam application forms in India (SSC, UPSC, Railway, Banking, Defence, Police, Teaching and Gujarat state exams). It shows the nearest last dates first with days-left badges, filters by category and links to official portals. Similar to Sarkari Result or Freejobalert style job alert sites.">
+<meta name="description" content="Track Indian government exam notifications from official recruitment portals. Check application deadlines and apply through official links.">
 <style>
 :root{--bg:#000;--card:#0d0d0d;--tx:#fff;--mut:#c4c4c4;--br:#2e2e2e;--pri:#6c93ff;--pri-tx:#000;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#1a1a1a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0d0d0d;--tx:#fff;--mut:#c4c4c4;--br:#2e2e2e;--pri:#6c93ff;--pri-tx:#0b1226;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#212c4d;color-scheme:dark}}
@@ -105,7 +105,7 @@ select{padding:9px 12px;border:1px solid #d9dcea;border-radius:10px;background:#
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">Exam<span>Alert</span> India</div><div class="mut" style="font-size:14px">Live · Auto-updated</div></div></header>
+<header><div class="wrap nav"><div class="logo">Exam<span>Alert</span> India</div><div class="mut" style="font-size:14px">Official notice tracker</div></div></header>
 <div class="ticker" id="ticker"></div>
 <main class="wrap">
 <section class="hero">
@@ -166,22 +166,19 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),all:s
 function restore(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.all){state.all=clean(s.all);state.at=s.at;return true}}catch(e){}return false}
 
 async function refresh(){
- const b=$("go"),s=$("status");b.disabled=true;skel();s.textContent="Searching official sources for the latest notifications… this takes about a minute.";
+ const b=$("go"),s=$("status");b.disabled=true;skel();
+ s.textContent="Loading the latest official notices…";
  try{
-  const sample=await claude.use("sample");
-  if(!sample)throw {code:"none"};
-  const today=new Date().toISOString().slice(0,10);
-  const prompt="Today is "+today+". Search the web for Indian government exam recruitment and admission applications that are open now or open within the next 60 days: central (SSC, UPSC, Railway RRB, IBPS and bank, Defence/Agniveer, CAPF, NTA, teaching like CTET) and Gujarat state (GPSC, GSSSB, Gujarat Police, TET/TAT, OJAS). Prefer official government websites. Return ONLY a JSON array of up to 30 items, nearest last date first. Each item: {\"name\":string,\"org\":string,\"category\":one of SSC|UPSC|Railway|Banking|Defence|Police|Teaching|Gujarat|Other,\"startDate\":\"YYYY-MM-DD\" or null,\"lastDate\":\"YYYY-MM-DD\" or null,\"examDate\":\"YYYY-MM-DD\" or null,\"vacancies\":string,\"qualification\":string,\"url\":official https notification or apply page}. Never invent dates: use null when unsure. Exclude anything whose last date is before today.";
-  const r=await sample.json(prompt,{webSearch:true,cache:false});
-  const arr=Array.isArray(r)?r:(r&&Array.isArray(r.exams)?r.exams:[]);
-  if(!arr.length)throw {code:"empty"};
-  state.all=clean(arr);state.at=Date.now();save();
-  s.textContent="Updated just now · "+state.all.length+" exams, nearest deadline first";
+  const response=await fetch("/api/exams",{cache:"no-store"});
+  if(!response.ok)throw new Error("API request failed: "+response.status);
+  const payload=await response.json();
+  const arr=Array.isArray(payload)?payload:(Array.isArray(payload.exams)?payload.exams:[]);
+  state.all=clean(arr);state.at=payload.updatedAt?Date.parse(payload.updatedAt):Date.now();
+  save();
+  const when=payload.updatedAt?new Date(payload.updatedAt).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"not yet run";
+  s.textContent="Official portal scan: "+(payload.sourceCount||0)+" sources · Last data update: "+when+" · "+state.all.length+" notices";
  }catch(err){
-  const code=err&&err.code;
-  s.textContent=code==="not_granted"?"Permission was declined, so live updates are off. Use the official portals below."
-   :code==="rate_limited"?"Too many requests right now. Please try again in a few minutes."
-   :"Could not fetch live data. "+(state.all.length?"Showing your last saved list.":"Use the official portals below.");
+  s.textContent="Live data is temporarily unavailable. "+(state.all.length?"Showing your last saved results.":"Please use the official portals below.");
  }
  b.disabled=false;renderList();
 }
