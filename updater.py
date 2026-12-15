@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "exams.json"
 TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 HEADERS = {"User-Agent": "ExamAlertIndiaBot/1.0 (+https://github.com/abhisci1234/examalert-server)"}
-TIMEOUT = 8
+TIMEOUT = 15
 KEYWORDS = re.compile(r"recruit|vacanc|advertisement|notification|application|apply online|exam|招|ಭರ್ತಿ", re.I)
 IGNORE = re.compile(r"result|answer key|admit card|syllabus|tender|corrigendum|press release|annual report|duplicate\s+(?:certificate|marksheet|mark\s+sheet)", re.I)
 SOURCES = [
@@ -166,28 +166,42 @@ def main():
                     context = node.get_text(" ", strip=True)
                     if node.name in ("tr", "li"):
                         break
-                if not re.search(r"recruit|vacanc|advertisement|application|apply online|exam|selection|post code|notification|cen[- /]|advt", context, re.I):
+                link_hint = (title + " " + a.get("href", "")).lower()
+                context_hint = context.lower()
+                if not re.search(r"recruit|vacanc|advertisement|application|apply online|exam|selection|post code|notification|cen[- /]|advt|career|engagement|apprentice|hiring", link_hint + " " + context_hint, re.I):
                     continue
                 start_date = parse_labeled_date(START_DATE_RE, context)
                 last_date = parse_labeled_date(END_DATE_RE, context)
-                # Many authorities publish dates inside the linked PDF rather than the HTML row.
-                # Read only small official-host PDFs; never guess dates from a notice title.
-                if (not start_date or not last_date) and url.lower().split("?")[0].endswith(".pdf"):
-                    try:
-                        pdf_response = session.get(url, timeout=TIMEOUT, stream=True)
-                        pdf_response.raise_for_status()
-                        chunks, total = [], 0
-                        for chunk in pdf_response.iter_content(65536):
-                            total += len(chunk)
-                            if total > 8 * 1024 * 1024:
-                                break
-                            chunks.append(chunk)
-                        if total <= 8 * 1024 * 1024:
-                            pdf_text = " ".join((page.extract_text() or "") for page in PdfReader(BytesIO(b"".join(chunks))).pages[:12])
-                            start_date = parse_labeled_date(START_DATE_RE, pdf_text)
-                            last_date = parse_labeled_date(END_DATE_RE, pdf_text)
-                    except Exception as exc:
-                        print(f"Could not read official notice PDF {url}: {exc}")
+                notice_text = context
+                # Recruitment dates are often on a linked notice page or in its PDF attachment.
+                try:
+                    if not url.lower().split("?")[0].endswith(".pdf") and (not start_date or not last_date):
+                        detail_response = session.get(url, timeout=TIMEOUT)
+                        detail_response.raise_for_status()
+                        content_type = detail_response.headers.get("Content-Type", "").lower()
+                        if "pdf" in content_type or url.lower().split("?")[0].endswith(".pdf"):
+                            pdf_bytes = detail_response.content[:8 * 1024 * 1024]
+                            notice_text += " " + " ".join((page.extract_text() or "") for page in PdfReader(BytesIO(pdf_bytes)).pages[:15])
+                        elif "html" in content_type or "<html" in detail_response.text[:500].lower():
+                            detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+                            detail_text = detail_soup.get_text(" ", strip=True)
+                            notice_text += " " + detail_text
+                            for attachment in detail_soup.find_all("a", href=True):
+                                pdf_url = urljoin(detail_response.url, attachment["href"])
+                                if safe_url(pdf_url, domain) and pdf_url.lower().split("?")[0].endswith(".pdf"):
+                                    pdf_response = session.get(pdf_url, timeout=TIMEOUT)
+                                    pdf_response.raise_for_status()
+                                    pdf_bytes = pdf_response.content[:8 * 1024 * 1024]
+                                    pdf_text = " ".join((page.extract_text() or "") for page in PdfReader(BytesIO(pdf_bytes)).pages[:15])
+                                    notice_text += " " + pdf_text
+                                    if parse_labeled_date(START_DATE_RE, pdf_text) and parse_labeled_date(END_DATE_RE, pdf_text):
+                                        break
+                        start_date = start_date or parse_labeled_date(START_DATE_RE, notice_text)
+                        last_date = last_date or parse_labeled_date(END_DATE_RE, notice_text)
+                except Exception as exc:
+                    print(f"Notice detail read failed ({url}): {type(exc).__name__}: {exc}")
+                start_date = start_date or parse_labeled_date(START_DATE_RE, notice_text)
+                last_date = last_date or parse_labeled_date(END_DATE_RE, notice_text)
                 if not start_date or not last_date:
                     continue
                 if not (date.fromisoformat(start_date) <= TODAY <= date.fromisoformat(last_date)):
@@ -225,7 +239,7 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Scanned {scanned}/{len(SOURCES)} official portals; saved {len(payload['exams'])} notices.")
+    print(f"Scanned {scanned}/{attempted} official portals ({failures} failed); saved {len(payload['exams'])} verified open notices.")
 
 if __name__ == "__main__":
     main()
