@@ -7,6 +7,15 @@ ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "exams.json"
 app = Flask(__name__, static_folder=None)
 
+# Allow the separately hosted static frontend to read this API.
+@app.after_request
+def add_frontend_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "https://examalert-server-2.onrender.com"
+    response.headers["Vary"] = "Origin"
+    response.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return response
+
 @app.get("/")
 def home():
     return send_from_directory(ROOT, "index.html")
