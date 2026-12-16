@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ExamAlert India – Never Miss a Govt Exam Form</title>
-<meta name="description" content="Track Indian government exam notifications from official recruitment portals. Check application deadlines and apply through official links.">
+<meta name="claude:search" content="ExamAlert India lists open and upcoming Indian government exam application forms (SSC, UPSC, Railway, Banking, Defence, Police, Teaching and Gujarat) with the nearest last date first, countdown badges, search, category filters and saved exams. This is a layout preview with sample data.">
+
+<meta name="claude:search" content="ExamAlert India is a live tracker of government exam application forms in India (SSC, UPSC, Railway, Banking, Defence, Police, Teaching and Gujarat state exams). It shows the nearest last dates first with days-left badges, filters by category and links to official portals. Similar to Sarkari Result or Freejobalert style job alert sites.">
 <style>
 :root{--bg:#000;--card:#0d0d0d;--tx:#fff;--mut:#c4c4c4;--br:#2e2e2e;--pri:#6c93ff;--pri-tx:#000;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#1a1a1a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0d0d0d;--tx:#fff;--mut:#c4c4c4;--br:#2e2e2e;--pri:#6c93ff;--pri-tx:#0b1226;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#212c4d;color-scheme:dark}}
@@ -41,7 +43,25 @@ h2{font-size:20px;margin:32px 0 12px}
 .portals{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .portals a{display:block;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--tx)}
 .portals small{display:block;color:var(--mut)}
+.pg h3{margin:20px 0 8px;font-size:15px;color:var(--mut);font-weight:700}
 footer{margin:36px 0 24px;color:var(--mut);font-size:13px}
+.asec{grid-column:1/-1;margin-bottom:6px}
+.ahead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--br);border-radius:12px;padding:13px 14px;font-size:17px;font-weight:700;cursor:pointer;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 74px)}
+.ahead .cnt{font-weight:500;color:var(--mut);font-size:13px}
+.ahead .cnt.ok{color:var(--ok);font-weight:700}
+.ahead .arr{margin-left:auto;transition:transform .15s;color:var(--mut)}
+.asec.shut .arr{transform:rotate(-90deg)}
+.abody{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:12px}
+.asec.shut .abody,.asec.shut .amore{display:none}
+.asec:not(.full) .abody>.card:nth-child(n+7){display:none}
+.amore{display:block;margin:12px auto 4px;border:1px solid var(--br);background:var(--chip);color:var(--tx);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.ahead:focus-visible,.amore:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* Name badge at the left of the black strip */
+@font-face{font-family:"EA Name";font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}
+.strip{display:flex;align-items:stretch;background:#0b0b0f}
+.strip .ticker{flex:1;min-width:0}
+.byname{flex:none;align-self:center;margin:5px 10px;padding:4px 16px;border-radius:999px;background:linear-gradient(135deg,#ff2d3f,#c8001a);color:#fff;font:600 14px/1.6 "EA Name",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+@media(max-width:520px){.byname{font-size:12.5px;margin:5px 8px;padding:4px 11px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -103,19 +123,40 @@ select{padding:9px 12px;border:1px solid #d9dcea;border-radius:10px;background:#
 @keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+// ===== LOGIN SETUP: paste your Firebase web config here to switch the login screen ON =====
+// Firebase console > Project settings > Your apps > Web app. Then Authentication > Sign-in method > enable Google,
+// and Authentication > Settings > Authorized domains > add your website's domain.
+window.FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+if (window.FIREBASE_CONFIG.apiKey) document.documentElement.classList.add("locked");
+</script>
+<style>
+.gate{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:20px;background:#0b0b0f}
+.locked .gate{display:flex}
+.locked body{overflow:hidden}
+.locked body>:not(.gate):not(script){visibility:hidden}
+.gbox{width:100%;max-width:340px;background:#fff;color:#0b0b0f;border-radius:20px;padding:28px 24px;text-align:center}
+.gbox button{width:100%;padding:12px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font:700 15px/1.4 system-ui,sans-serif;cursor:pointer}
+.gbox button:disabled{opacity:.6;cursor:wait}
+.gmsg{min-height:20px;margin:12px 0 0;font-size:13px;color:#c8001a}
+</style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">Exam<span>Alert</span> India</div><div class="mut" style="font-size:14px">Official notice tracker</div></div></header>
-<div class="ticker" id="ticker"></div>
+<div class="gate"><div class="gbox"><h2>ExamAlert India</h2><p>Please log in to see the exam updates.</p><button type="button" id="gbtn" disabled>Continue with Google</button><p class="gmsg" id="gmsg" role="status"></p></div></div>
+<header><div class="wrap nav"><div class="logo">Exam<span>Alert</span> India</div><div class="mut" style="font-size:14px">Live · Auto-updated</div></div></header>
+<div class="strip"><div class="byname">Abhishek Pal</div><div class="ticker" id="ticker"></div></div>
 <main class="wrap">
 <section class="hero">
 <h1>Never miss a <span class="grad">government exam</span> form again</h1>
 <p class="sub">Latest open and upcoming applications for SSC, UPSC, Railway, Banking, Defence, Police, Teaching and Gujarat exams. The nearest last date always comes first.</p>
-<div class="pills"><span>✓ Auto-updated</span><span>✓ Nearest deadline first</span><span>✓ Official links only</span><span>✓ Free for students</span></div>
+<div class="pills"><span>✓ Auto-updated</span><span>✓ Nearest deadline first</span><span>✓ Verify on the official site</span><span>✓ Free for students</span></div>
 <div class="bar"><input id="q" type="search" placeholder="Search exam, e.g. SSC, GPSC, Police…" aria-label="Search exams"><button class="btn" id="go">Get latest exams</button></div>
 <div class="chips" id="chips"></div>
-<div class="stats" id="stats"></div>
-<div class="ctrl"><select id="sort" aria-label="Sort exams"><option value="soon">Sort: Nearest last date</option><option value="exam">Sort: Nearest exam date</option><option value="name">Sort: A to Z</option></select><label class="tg"><input type="checkbox" id="o7"> Closing in 7 days</label></div>
 <div class="status" id="status">Loading the latest notifications…</div>
 </section>
 <div class="grid" id="list"></div>
@@ -125,8 +166,32 @@ select{padding:9px 12px;border:1px solid #d9dcea;border-radius:10px;background:#
 <footer>ExamAlert collects information from the web automatically and can make mistakes. Always confirm dates, eligibility and fees on the official notification before applying. We never ask for money or personal documents.</footer>
 </main>
 <script>
-const CATS=["All","SSC","UPSC","Railway","Banking","Defence","Police","Teaching","Gujarat","State PSC","State SSB","Central Govt","Other","Saved"];
-const PORTALS=[["SSC","https://ssc.gov.in","CGL, CHSL, MTS, GD"],["UPSC","https://upsc.gov.in","Civil Services, NDA, CDS"],["Railway (RRB)","https://indianrailways.gov.in","NTPC, Group D, ALP"],["IBPS","https://www.ibps.in","Bank PO, Clerk, RRB"],["GPSC Gujarat","https://gpsc.gujarat.gov.in","Gujarat state services"],["OJAS Gujarat","https://ojas.gujarat.gov.in","Police, GSSSB, TET, TAT"],["Join Indian Army","https://joinindianarmy.nic.in","Agniveer, Army rallies"],["NTA","https://nta.ac.in","CUET, NET, JEE, NEET"]];
+/* PREVIEW ONLY: sample data so the layout can be seen here. The live Worker serves real data. */
+(function(){
+ function d(n){var t=new Date(Date.now()+330*60000+n*864e5);return t.toISOString().slice(0,10)}
+ var S=[
+  {name:"SAMPLE: GSSSB Clerk Recruitment 2026",org:"GSSSB",category:"Gujarat",startDate:d(-5),lastDate:d(2),examDate:null,vacancies:"450 posts",qualification:"",url:"https://gsssb.gujarat.gov.in",source:"Preview sample"},
+  {name:"SAMPLE: IBPS PO Apply Online 2026",org:"IBPS",category:"Banking",startDate:d(-10),lastDate:d(6),examDate:null,vacancies:"6,715 posts",qualification:"",url:"https://www.ibps.in",source:"Preview sample"},
+  {name:"SAMPLE: SSC GD Constable Recruitment",org:"SSC",category:"SSC",startDate:d(-2),lastDate:d(14),examDate:null,vacancies:"",qualification:"",url:"https://ssc.gov.in",source:"Preview sample"},
+  {name:"SAMPLE: Agniveer Army Rally Registration",org:"Indian Army",category:"Defence",startDate:null,lastDate:null,examDate:null,vacancies:"",qualification:"",url:"https://joinindianarmy.nic.in",source:"Preview sample"}
+ ];
+ var f=window.fetch;
+ window.fetch=function(u,o){return String(u).indexOf("/api/exams")===0?Promise.resolve(new Response(JSON.stringify({items:S,sources:[{ok:true},{ok:true},{ok:false}]}),{headers:{"content-type":"application/json"}})):f.apply(this,arguments)};
+})();
+</script>
+<script>
+const CATS=["All","SSC","UPSC","Railway","Banking","Defence","Police","Teaching","NTA","Other","Saved"];
+const PORTAL_GROUPS=[
+["SSC",[["SSC","https://ssc.gov.in","CGL, CHSL, MTS, GD, CPO, Delhi Police"]]],
+["UPSC",[["UPSC","https://upsc.gov.in","Civil Services, NDA, CDS, CAPF"],["UPSC Exam Calendar 2027","https://cms.upsc.gov.in/examination-calendar/","Official dates of all UPSC exams"]]],
+["Railway",[["Indian Railways","https://indianrailways.gov.in","Railways home"],["RRB","https://rrb.indianrailways.gov.in","NTPC, Group D, ALP, JE"]]],
+["Banking",[["IBPS","https://www.ibps.in","PO, Clerk, SO, RRB"],["SBI","https://sbi.bank.in","PO, Clerk, SCO, CBO"],["RBI","https://opportunities.rbi.org.in","Grade B, Grade A, Assistant"],["NABARD","https://www.nabard.org","Grade A and B"],["SEBI","https://www.sebi.gov.in","Grade A"],["SIDBI","https://www.sidbi.in","Grade A and B"],["Bank of Baroda","https://bankofbaroda.bank.in","Apprentice and officers"],["Indian Bank","https://indianbank.bank.in","Apprentice and officers"],["Canara Bank","https://canarabank.bank.in","Apprentice and officers"]]],
+["Defence",[["Join Indian Army","https://joinindianarmy.nic.in","Agniveer, TES, NCC entry"],["Indian Air Force","https://careerairforce.gov.in","AFCAT, Agniveervayu"],["Indian Navy","https://www.joinindiannavy.gov.in","Agniveer SSR, MR, INET"],["Indian Coast Guard","https://joinindiancoastguard.cdac.in","Navik, Yantrik"],["UPSC (NDA, CDS)","https://upsc.gov.in","NDA & NA, CDS"]]],
+["Police",[["SSC","https://ssc.gov.in","GD, CPO, Delhi Police"],["UP Police (UPPRPB)","https://uppbpb.gov.in","UP Police Constable, SI"],["Bihar Police (CSBC)","https://csbc.bihar.gov.in","Bihar Police Constable, SI"],["Rajasthan Police","https://police.rajasthan.gov.in","Constable, SI"],["Gujarat Police","https://police.gujarat.gov.in","LRD, PSI"],["OJAS Gujarat","https://ojas.gujarat.gov.in","Police, GSSSB, TET, TAT forms"],["Maharashtra Police","https://www.mahapolice.gov.in","Constable, SI"],["MP Police (MPESB)","https://esb.mp.gov.in","Constable, SI"],["Haryana (HSSC)","https://hssc.gov.in","Constable, SI"],["TNUSRB","https://www.tnusrb.tn.gov.in","Tamil Nadu Police"],["WBPRB","https://prb.wb.gov.in","West Bengal Police"],["SLPRB Assam","https://slprbassam.in","Assam Police"]]],
+["Teaching",[["CTET (CBSE)","https://ctet.nic.in","CTET"],["UGC NET (NTA)","https://ugcnet.nta.ac.in","UGC NET"],["KVS","https://kvsangathan.nic.in","PRT, TGT, PGT"],["NVS","https://navodaya.gov.in","TGT, PGT"],["NESTS (EMRS)","https://nests.tribal.gov.in","EMRS teachers"],["DSSSB","https://dsssb.delhi.gov.in","Delhi PRT, TGT, PGT"],["GSEB (Gujarat)","https://www.gseb.org","TET, TAT"],["UP DElEd","https://updeled.gov.in","UP teacher recruitment"],["RPSC","https://rpsc.rajasthan.gov.in","Rajasthan teachers"],["BPSC","https://bpsc.bihar.gov.in","Bihar teachers"]]],
+["NTA",[["NTA","https://nta.ac.in","All NTA exams"],["NTA Notices","https://nta.gov.in/notices/","Latest NTA notices"],["JEE Main","https://jeemain.nta.nic.in","JEE Main"],["NEET UG","https://neet.nta.nic.in","NEET UG"],["CUET UG","https://cuet.nta.nic.in","CUET UG"],["CUET PG","https://exams.nta.ac.in/CUET-PG/","CUET PG"],["UGC NET","https://ugcnet.nta.ac.in","UGC NET"],["CSIR NET","https://csirnet.nta.ac.in","CSIR-UGC NET"]]],
+["Other",[["TNPSC","https://www.tnpsc.gov.in","Tamil Nadu PSC"],["TNPSC Annual Planner","https://www.tnpsc.gov.in/english/annual_planner.html","TNPSC 2027 exam dates"],["BPSC","https://bpsc.bihar.gov.in","Bihar PSC"],["MPPSC","https://mppsc.mp.gov.in","MP PSC"],["RPSC","https://rpsc.rajasthan.gov.in","Rajasthan PSC"],["UPPSC","https://uppsc.up.nic.in","UP PSC"],["GPSC Gujarat","https://gpsc.gujarat.gov.in","Gujarat state services"],["AIIMS Exams","https://www.aiimsexams.ac.in","NORCET and AIIMS exams"],["ISRO","https://www.isro.gov.in","ISRO recruitment"],["DRDO","https://www.drdo.gov.in","DRDO recruitment"],["LIC","https://licindia.in","AAO, Assistant"],["SEBI","https://www.sebi.gov.in","Grade A"],["NABARD","https://www.nabard.org","Grade A"]]]
+];
 const KEY="examalert:v1";
 let state={all:[],cat:"All",q:"",at:null};
 const $=id=>document.getElementById(id);
@@ -136,7 +201,7 @@ function dleft(s){if(!s)return null;const d=new Date(s+"T23:59:59");if(isNaN(d))
 function fmt(s){if(!s)return "To be announced";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 
 function renderChips(){const c=$("chips");c.textContent="";CATS.forEach(k=>{const b=el("button","chip"+(state.cat===k?" on":""),k);b.onclick=()=>{state.cat=k;renderChips();renderList()};c.appendChild(b)})}
-function renderPortals(){const p=$("portals");PORTALS.forEach(([n,u,d])=>{const a=el("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.appendChild(el("strong",null,n));a.appendChild(el("small",null,d));p.appendChild(a)})}
+function renderPortals(){const p=$("portals");p.textContent="";p.className="pgroups";const first=PORTAL_GROUPS.findIndex(g=>g[0]===state.cat);const order=PORTAL_GROUPS.slice();if(first>0)order.unshift(order.splice(first,1)[0]);order.forEach(([g,list])=>{const box=el("div","pg");box.appendChild(el("h3",null,g+(g===state.cat?" (this section)":"")));const grid=el("div","portals");list.forEach(([n,u,d])=>{if(!/^https:\/\//.test(u))return;const a=el("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.appendChild(el("strong",null,n));a.appendChild(el("small",null,d));grid.appendChild(a)});box.appendChild(grid);p.appendChild(box)})}
 
 function renderList(){
  const L=$("list");L.textContent="";
@@ -151,43 +216,35 @@ function renderList(){
   const m=el("div","meta");
   [["Apply from",fmt(e.startDate)],["Last date",fmt(e.lastDate)],["Exam date",fmt(e.examDate)],["Vacancies",e.vacancies||"See notification"],["Eligibility",e.qualification||"See notification"]].forEach(([k,v])=>{const r=el("div");r.appendChild(el("strong",null,k+": "));r.appendChild(document.createTextNode(v));m.appendChild(r)});
   c.appendChild(m);
-  if(typeof e.url==="string"&&e.url.startsWith("https://")){const a=el("a","apply","View official notification");a.href=e.url;a.target="_blank";a.rel="noopener noreferrer";c.appendChild(a)}
+  if(typeof e.url==="string"&&e.url.startsWith("https://")){const a=el("a","apply","View full details");a.href=e.url;a.target="_blank";a.rel="noopener noreferrer";c.appendChild(a)}
   L.appendChild(c)})
 }
 
 function clean(arr){
  const ok=new Set(CATS);
- const approvedNonGov=["ibps.in","sbi.co.in","joinindianarmy.nic.in","joinindiannavy.gov.in","cdac.in"];
- const hostOf=u=>{try{return new URL(u).hostname.toLowerCase()}catch(e){return ""}};
- const officialHost=h=>!!h&&(h==="gov.in"||h.endsWith(".gov.in")||h==="nic.in"||h.endsWith(".nic.in")||approvedNonGov.some(d=>h===d||h.endsWith("."+d)));
- const officialRecord=e=>{
-  const target=hostOf(e.url),source=hostOf(e.source||"");
-  return String(e.url||"").startsWith("https://")&&officialHost(target)&&officialHost(source);
- };
- const today=new Date();today.setHours(0,0,0,0);
- return arr.filter(e=>e&&e.name&&e.startDate&&e.lastDate&&officialRecord(e))
- .map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate,lastDate:e.lastDate,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url,source:e.source||""}))
- .filter(e=>{const start=new Date(e.startDate+"T00:00:00"),end=new Date(e.lastDate+"T23:59:59");return !isNaN(start)&&!isNaN(end)&&start<=today&&today<=end})
- .sort((a,b)=>a.lastDate.localeCompare(b.lastDate))
+ return arr.filter(e=>e&&e.name).map(e=>({name:String(e.name),org:String(e.org||""),category:ok.has(e.category)?e.category:"Other",startDate:e.startDate||null,lastDate:e.lastDate||null,examDate:e.examDate||null,vacancies:e.vacancies?String(e.vacancies):"",qualification:e.qualification?String(e.qualification):"",url:e.url||"",source:e.source?String(e.source):""}))
+ .filter(e=>{const n=dleft(e.lastDate);return n==null||n>=0})
+ .sort((a,b)=>(a.lastDate||"9999").localeCompare(b.lastDate||"9999"))
 }
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),all:state.all}))}catch(e){}}
 function restore(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.all){state.all=clean(s.all);state.at=s.at;return true}}catch(e){}return false}
 
 async function refresh(){
- const b=$("go"),s=$("status");b.disabled=true;skel();
- s.textContent="Loading the latest official notices…";
+ const b=$("go"),s=$("status");b.disabled=true;skel();s.textContent="Fetching the latest notifications…";
  try{
-  const response=await fetch("https://examalert-server-api-new.onrender.com/api/exams",{cache:"no-store"});
-  if(!response.ok)throw new Error("API request failed: "+response.status);
-  const payload=await response.json();
-  const arr=Array.isArray(payload)?payload:(Array.isArray(payload.exams)?payload.exams:[]);
-  state.all=clean(arr);state.at=payload.updatedAt?Date.parse(payload.updatedAt):Date.now();
-  save();
-  const when=payload.updatedAt?new Date(payload.updatedAt).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"not yet run";
-  s.textContent="Official portal scan: "+(payload.sourceCount||0)+" sources · Last data update: "+when+" · "+state.all.length+" verified open applications";
+  const r=await fetch("/api/exams",{cache:"no-store"});
+  if(!r.ok)throw {code:"http"};
+  const d=await r.json();
+  const arr=Array.isArray(d.items)?d.items:[];
+  if(!arr.length)throw {code:"empty"};
+  state.all=clean(arr);state.at=Date.now();save();
+  const okc=(d.sources||[]).filter(x=>x.ok).length,tot=(d.sources||[]).length;s.textContent="Updated just now · "+state.all.length+" exams, nearest deadline first"+(tot?" · "+okc+" of "+tot+" sources responded":"");
  }catch(err){
-  s.textContent="Live data is temporarily unavailable. "+(state.all.length?"Showing your last saved results.":"Please use the official portals below.");
+  const code=err&&err.code;
+  s.textContent=code==="not_granted"?"Permission was declined, so live updates are off. Use the official portals below."
+   :code==="rate_limited"?"Too many requests right now. Please try again in a few minutes."
+   :"Could not fetch live data. "+(state.all.length?"Showing your last saved list.":"Use the official portals below.");
  }
  b.disabled=false;renderList();
 }
@@ -202,10 +259,9 @@ setInterval(tick,30000);
 function skel(){const L=$('list');L.textContent='';for(let i=0;i<6;i++){const c=el('div','card sk');for(let j=0;j<6;j++)c.appendChild(el('div','skl'));L.appendChild(c)}}
 function renderChips(){const c=$('chips');c.textContent='';CATS.forEach(k=>{const lab=k==='Saved'?'★ Saved ('+state.saved.size+')':k;const b=el('button','chip'+(state.cat===k?' on':''),lab);b.onclick=()=>{state.cat=k;renderChips();renderList()};c.appendChild(b)})}
 function countUp(node,to){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700);node.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
-function stats(){const a=state.all,n=e=>dleft(e.lastDate);const v=[['Exams open',a.length],['Closing in 7 days',a.filter(e=>n(e)!=null&&n(e)<=7).length],['Urgent (3 days)',a.filter(e=>n(e)!=null&&n(e)<=3).length],['Saved by you',state.saved.size]];const k=JSON.stringify(v),same=k===window._sk;window._sk=k;const S=$('stats');S.textContent='';v.forEach(([l,x])=>{const d=el('div','stat'),b=el('b',null,String(x));d.appendChild(b);d.appendChild(el('small',null,l));S.appendChild(d);if(!same)countUp(b,x)})}
 function ticker(){const T=$('ticker');T.textContent='';const it=state.all.filter(e=>e.lastDate).slice(0,6);if(!it.length)return;const w=el('div','tk');for(let r=0;r<2;r++)it.forEach(e=>{const n=dleft(e.lastDate);w.appendChild(el('span',null,'⏰ '+e.name+' · '+(n<=0?'closes today':n+(n===1?' day':' days')+' left')))});T.appendChild(w)}
 function renderList(){
- const L=$('list');L.textContent='';stats();ticker();
+ const L=$('list');L.textContent='';ticker();
  const q=state.q.toLowerCase();
  let rows=state.all.filter(e=>(state.cat==='All'||(state.cat==='Saved'?state.saved.has(sid(e)):e.category===state.cat))&&(!q||(e.name+' '+e.org).toLowerCase().includes(q))&&(!state.only7||(dleft(e.lastDate)!=null&&dleft(e.lastDate)<=7)));
  const key={soon:e=>e.lastDate||'9999',exam:e=>e.examDate||'9999',name:e=>e.name.toLowerCase()}[state.sort];
@@ -214,18 +270,17 @@ function renderList(){
  rows.forEach((e,i)=>{
   const n=dleft(e.lastDate),c=el('div','card');c.style.animationDelay=Math.min(i,12)*40+'ms';
   const sv=el('button','save'+(state.saved.has(sid(e))?' on':''),'★');sv.title='Save this exam';sv.setAttribute('aria-label','Save this exam');
-  sv.onclick=()=>{const k=sid(e);state.saved.has(k)?state.saved.delete(k):state.saved.add(k);persist();renderChips();if(state.cat==='Saved')renderList();else{sv.classList.toggle('on');stats()}};c.appendChild(sv);
+  sv.onclick=()=>{const k=sid(e);state.saved.has(k)?state.saved.delete(k):state.saved.add(k);persist();renderChips();if(state.cat==='Saved')renderList();else{sv.classList.toggle('on')}};c.appendChild(sv);
   if(n!=null){const bd=el('div','badge '+(n<=3?'bad':n<=10?'warn':'ok'),n<=0?'Last date today':n+(n===1?' day left':' days left'));if(n<=3)bd.dataset.end=new Date(e.lastDate+'T23:59:59').getTime();c.appendChild(bd)}else c.appendChild(el('div','badge mut','Date to be announced'));
   c.appendChild(el('h3',null,e.name));c.appendChild(el('div','org',e.org+' · '+e.category));
   const m=el('div','meta');
   [['Apply from',fmt(e.startDate)],['Last date',fmt(e.lastDate)],['Exam date',fmt(e.examDate)],['Vacancies',e.vacancies||'See notification'],['Eligibility',e.qualification||'See notification']].forEach(([k,v])=>{const r=el('div');r.appendChild(el('strong',null,k+': '));r.appendChild(document.createTextNode(v));m.appendChild(r)});
   c.appendChild(m);
-  if(typeof e.url==='string'&&e.url.startsWith('https://')){const a=el('a','apply','View official notification');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a)}
+  if(e.source)c.appendChild(el('div','org','Source: '+e.source+' · check dates on the official site'));
+  if(typeof e.url==='string'&&e.url.startsWith('https://')){const a=el('a','apply','View full details');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a)}
   L.appendChild(c)});
  tick();
 }
-$('sort').onchange=e=>{state.sort=e.target.value;renderList()};
-$('o7').onchange=e=>{state.only7=e.target.checked;renderList()};
 $("q").addEventListener("input",e=>{state.q=e.target.value;renderList()});
 $("go").onclick=refresh;
 renderChips();renderPortals();
@@ -233,6 +288,974 @@ const had=restore();renderList();
 const fresh=had&&state.at&&Date.now()-state.at<6*36e5;
 if(had){$("status").textContent=(fresh?"Showing results updated ":"Showing saved results from ")+new Date(state.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
 if(!fresh)refresh();
+</script>
+<script>
+/* ===== SSC SECTION ===== */
+// Paste your SSC Worker address here, e.g. "https://ssc-api.yourname.workers.dev/api/ssc"
+const SSC_API = "";
+
+// Starting list, 16 Dec 2026. Dates read from new SSC notices replace these automatically.
+// year: a notice must carry this year. Entries without a year use notices dated from Dec 2026.
+const DEPT = /departmental|limited|typing test/i;
+const open_ = (name, re, more) => ({ name, re, year: "2027", not: DEPT, ...more });
+const dept = (name, re, more) => ({ name, re, ...more });
+const SSC_LIST = [
+  { name: "Combined Graduate Level (CGL) 2026", re: /graduate level|\bCGLE?\b/i, year: "2026", not: DEPT, startDate: "2026-05-21", lastDate: "2026-06-25", from: "2026-12-01", to: "2026-12-31", examText: "Tier-II: December 2026 (tentative)" },
+  { name: "Combined Higher Secondary (10+2) CHSL 2026", re: /higher secondary|\bCHSLE?\b/i, year: "2026", not: DEPT, startDate: "2026-09-07", lastDate: "2026-10-07", from: "2026-12-03", to: "2026-12-31", examText: "Tier-I: 3–31 Dec 2026" },
+  open_("CGL 2027", /graduate level|\bCGLE?\b/i),
+  open_("CHSL 2027", /higher secondary|\bCHSLE?\b/i),
+  open_("MTS & Havaldar 2027", /multi[- ]?tasking|\bMTS\b|havaldar/i),
+  open_("GD Constable 2027", /\bGD\b|general duty/i, { lastText: "Notification not released yet", from: "2027-01-01", to: "2027-03-31", examText: "January–March 2027 (tentative)" }),
+  open_("CPO 2027 (Sub-Inspector)", /sub[- ]?inspector|\bCPO\b/i),
+  open_("Junior Engineer (JE) 2027", /junior engineer|\bJE\b/i),
+  open_("Stenographer Grade C & D 2027", /steno/i),
+  open_("Selection Post 2027", /selection post/i),
+  open_("Combined Hindi Translators 2027", /translator|\bJHT\b/i),
+  dept("JSA/LDC Grade Limited Departmental Exam", /\bJSA\b|\bLDC\b|lower division/i),
+  dept("SSA/UDC Grade Limited Departmental Exam", /\bSSA\b|\bUDC\b|upper division/i),
+  dept("ASO Grade Limited Departmental Exam", /\bASO\b|assistant section officer/i),
+  dept("CAG SAS/RA/CPD Examination", /\bSAS\b|revenue audit|\bCPD\b/i),
+  dept("Departmental Typing Test & Stenographer Skill Test", /typing test/i, { lastDate: "2026-12-31", from: "2027-03-01", to: "2027-03-07", examText: "First week of March 2027 (tentative)" }),
+  dept("Grade C Stenographers Limited Departmental Exam", /grade\W{0,3}c\W{0,3}stenographers?.{0,30}(limited|departmental)/i, { lastDate: "2026-12-08", from: "2027-02-01", to: "2027-03-31", examText: "February–March 2027" })
+];
+
+let sscFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:ssc") || "null"); if (s && Array.isArray(s.notices)) sscFeed = s; } catch (e) {}
+
+function sscToday() { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+
+function sscItems() {
+  const used = new Set();
+  const items = SSC_LIST.map(x => {
+    const news = sscFeed.notices.filter(n => x.re.test(n.title) && !(x.not && x.not.test(n.title))
+      && (x.year ? n.title.includes(x.year) : n.date >= "2026-12-01"));
+    news.forEach(n => used.add(n));
+    const item = { name: "SSC " + x.name, org: "SSC", startDate: x.startDate || null, lastDate: x.lastDate || null, from: x.from || null, to: x.to || null, examText: x.examText || "Not announced", lastText: x.lastText, news };
+    // Oldest first, so the newest notice has the last word.
+    news.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(n => Object.assign(item, n.info || {}));
+    return item;
+  });
+  // Exams that are not in the list above get their own card.
+  const extra = {};
+  sscFeed.notices.forEach(n => {
+    if (used.has(n)) return;
+    const m = n.title.match(/([A-Za-z][A-Za-z0-9&()\/,'\- ]{6,90}?Examination)[,\s]+(20\d\d)/);
+    if (!m || (+m[2] < 2027 && !(n.info && n.info.lastDate >= sscToday()))) return;
+    const name = "SSC " + m[1].replace(/^.*?\b(of|for|the)\s+/i, "") + " " + m[2];
+    (extra[name] = extra[name] || []).push(n);
+  });
+  Object.keys(extra).forEach(name => {
+    const item = { name, org: "SSC", startDate: null, lastDate: null, from: null, to: null, examText: "See the latest notice", news: extra[name] };
+    extra[name].slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(n => Object.assign(item, n.info || {}));
+    items.push(item);
+  });
+  return items;
+}
+
+// 0 = applications open, 1 = exam on now, 2 = upcoming, 3 = awaited, 4 = over
+function sscState(e) {
+  const t = sscToday();
+  if (e.lastDate && e.lastDate >= t && (!e.startDate || e.startDate <= t)) return [0, "Apply now · " + dleft(e.lastDate) + " days left", "ok"];
+  if (e.from && e.from <= t && e.to >= t) return [1, "Exam period on now", "warn"];
+  if (e.from && e.from > t) return [2, "Exam upcoming", "ok"];
+  if (e.to && e.to < t) return [4, "Exam date passed", "mut"];
+  return [3, "Dates awaited", "mut"];
+}
+
+function sscCard(e) {
+  const c = el("div", "card"), key = sid(e), [, label, tone] = sscState(e);
+  const sv = el("button", "save" + (state.saved.has(key) ? " on" : ""), "★");
+  sv.title = "Save this exam"; sv.setAttribute("aria-label", "Save this exam");
+  sv.onclick = () => { state.saved.has(key) ? state.saved.delete(key) : state.saved.add(key); persist(); renderChips(); renderList(); };
+  c.appendChild(sv);
+  c.appendChild(el("div", "badge " + tone, label));
+  c.appendChild(el("h3", null, e.name));
+  if (e.cat) c.appendChild(el("div", "org", e.cat));
+  const m = el("div", "meta");
+  [["Apply from", fmt(e.startDate)], ["Last date", e.lastDate ? fmt(e.lastDate) : e.lastText || "Not announced"], ["Exam", e.examText]].forEach(([k, v]) => {
+    const r = el("div"); r.appendChild(el("strong", null, k + ": ")); r.appendChild(document.createTextNode(v)); m.appendChild(r);
+  });
+  c.appendChild(m);
+  e.news.slice(0, 3).forEach(n => {
+    const a = el("a", "org", (n.date ? fmt(n.date) + " — " : "") + n.title);
+    if (/^https:\/\//.test(n.url)) { a.href = n.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    c.appendChild(a);
+  });
+  if (e.noSite) { c.appendChild(el("div", "org", e.noSite)); return c; }
+  const site = e.site ? e.site : e.org === "UPSC" ? "upsc.gov.in" : e.org === "RRB" ? "rrb.indianrailways.gov.in" : "ssc.gov.in";
+  const b = el("a", "apply", "Open " + site); b.href = e.url || "https://" + site; b.target = "_blank"; b.rel = "noopener noreferrer";
+  c.appendChild(b);
+  return c;
+}
+
+// Exams whose date has passed are left out. The rest are in exam date order; unknown dates go last.
+function sscRows() {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return sscItems()
+    .filter(e => (!e.to || e.to >= t) && (!q || (e.name + " " + e.news.map(n => n.title).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+/* ===== UPSC SECTION ===== */
+// From the UPSC Annual Calendar 2027 (dated 20.05.2026). Dates on UPSC's exam pages replace these.
+// [name, title pattern, notification date, last date, exam date, days the exam runs after that]
+const UPSC_LIST = [
+ ["Combined Geo-Scientist (Prelims)", /geo-?scientist.*prelim/i, "2026-09-02","2026-09-22","2027-01-10",0],
+ ["Engineering Services (Prelims)", /engineering services.*prelim/i, "2026-09-16","2026-10-06","2027-01-31",0],
+ ["CBI (DSP) LDCE", /\bCBI\b|central bureau of investigation/i, "2026-12-16","2027-01-05","2027-02-27",0],
+ ["CISF AC (Executive) LDCE", /\bCISF\b/i, "2026-11-25","2026-12-15","2027-03-14",0],
+ ["NDA & NA Examination (I)", /defence academy.*\(I\)/i, "2026-12-02","2026-12-22","2027-04-11",0],
+ ["CDS Examination (I)", /combined defence services.*\(I\)/i, "2026-12-02","2026-12-22","2027-04-11",0],
+ ["Civil Services (Prelims)", /civil services.*prelim/i, "2027-01-13","2027-02-02","2027-05-23",0],
+ ["Indian Forest Service (Prelims)", /forest service.*prelim/i, "2027-01-13","2027-02-02","2027-05-23",0],
+ ["Engineering Services (Mains)", /engineering services.*\(main/i, null,null,"2027-06-18",0],
+ ["Indian Economic Service / Indian Statistical Service", /economic service|statistical service|\bIES\b/i, "2027-02-10","2027-03-02","2027-06-18",2],
+ ["Combined Geo-Scientist (Mains)", /geo-?scientist.*\(main/i, null,null,"2027-06-19",1],
+ ["Central Armed Police Forces (ACs)", /central armed police/i, "2027-02-17","2027-03-09","2027-07-04",0],
+ ["Combined Medical Services (CMS)", /medical services/i, "2027-03-03","2027-03-23","2027-07-18",0],
+ ["Civil Services (Mains)", /civil services.*\(main/i, null,null,"2027-08-20",6],
+ ["NDA & NA Examination (II)", /defence academy.*\(II\)/i, "2027-05-12","2027-06-01","2027-09-19",0],
+ ["CDS Examination (II)", /combined defence services.*\(II\)/i, "2027-05-12","2027-06-01","2027-09-19",0],
+ ["Indian Forest Service (Mains)", /forest service.*\(main/i, null,null,"2027-11-21",9],
+ ["SO/Steno (GD-B/GD-I) LDCE", /section officers|stenographers/i, "2027-09-15","2027-10-05","2027-12-18",1]
+];
+
+let upscFeed = { exams: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:upsc") || "null"); if (s && Array.isArray(s.exams)) upscFeed = s; } catch (e) {}
+
+const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+
+function upscItems() {
+  const used = new Set();
+  const items = UPSC_LIST.map(([name, re, startDate, lastDate, from, span]) => {
+    const item = { name: "UPSC " + name, org: "UPSC", startDate, lastDate, from, news: [], lastText: startDate ? null : "Separate application not required" };
+    // Same exam title, and a date within 120 days of ours, so another year's exam is not mixed in.
+    const live = upscFeed.exams.find(x => re.test(x.title) && (x.examDate ? Math.abs(Date.parse(x.examDate) - Date.parse(from)) < 120 * 864e5 : x.title.includes("2027")));
+    if (live) {
+      used.add(live);
+      item.startDate = live.notified || item.startDate;
+      item.lastDate = live.lastDate || item.lastDate;
+      item.from = live.examDate || item.from;
+      item.url = live.url;
+    }
+    item.to = addDays(item.from, span);
+    item.examText = fmt(item.from);
+    return item;
+  });
+  upscFeed.exams.forEach(x => {
+    if (used.has(x) || !x.examDate || x.examDate < sscToday()) return;
+    items.push({ name: "UPSC " + x.title, org: "UPSC", startDate: x.notified, lastDate: x.lastDate, from: x.examDate, to: x.examDate, examText: fmt(x.examDate), url: x.url, news: [] });
+  });
+  return items;
+}
+
+function upscRows() {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return upscItems().filter(e => e.to >= t && (!q || e.name.toLowerCase().includes(q))).sort((a, b) => a.from.localeCompare(b.from));
+}
+
+/* ===== RAILWAY SECTION ===== */
+// List of 16 Dec 2026. cen: the recruitment notice number; without one, only 2027 notices are matched.
+const rrb = (name, re, more) => ({ name, re, ...more });
+const RRB_LIST = [
+  rrb("NTPC Graduate (CEN 06/2026)", null, { cen: "06", lastDate: "2026-11-27", from: "2026-12-23", to: "2026-12-31", examText: "CBT-1: 23, 24 and 28–31 Dec 2026 (tentative)" }),
+  rrb("NTPC Undergraduate (CEN 07/2026)", null, { cen: "07", lastDate: "2026-11-27", from: "2027-01-02", to: "2027-01-11", examText: "CBT-1: 2, 4–9 and 11 Jan 2027 (tentative)" }),
+  rrb("Station Master (CEN 08/2026)", null, { cen: "08", lastDate: "2026-11-25" }),
+  rrb("Assistant Loco Pilot (ALP) 2027", /\bALP\b|loco pilot/i),
+  rrb("Technician (Grade I & III) 2027", /technician/i),
+  rrb("Section Controller 2027", /section controller/i),
+  rrb("Junior Engineer (JE), DMS & CMA 2027", /\bJE\b|junior engineer/i),
+  rrb("Paramedical Categories 2027", /para-?medical/i),
+  rrb("NTPC Graduate 2027", /NTPC.{0,15}\bG\b|NTPC.{0,25}(?<!under[ -]?)graduate/i),
+  rrb("NTPC Undergraduate 2027", /NTPC.{0,15}\bUG\b|under[ -]?graduate/i),
+  rrb("Ministerial & Isolated Categories 2027", /ministerial|isolated/i),
+  rrb("Group D (Level 1) 2027", /level[ -]?1\b|group[ -]?d\b/i)
+];
+
+let rrbFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:railway") || "null"); if (s && Array.isArray(s.notices)) rrbFeed = s; } catch (e) {}
+
+function rrbItems() {
+  return RRB_LIST.map(x => {
+    const news = rrbFeed.notices.filter(n => x.cen
+      ? new RegExp("\\b" + x.cen + "\\s?[/-]\\s?2026").test(n.title)
+      : /[/-]\s?2027/.test(n.title) && x.re.test(n.title));
+    const item = { name: "RRB " + x.name, org: "RRB", startDate: null, lastDate: x.lastDate || null, from: x.from || null, to: x.to || null, examText: x.examText || "Not announced", news };
+    news.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(n => {
+      if (n.info && n.info.from) Object.assign(item, n.info, { examText: fmt(n.info.from) + (n.info.to !== n.info.from ? " to " + fmt(n.info.to) : "") + " (see notice)" });
+    });
+    return item;
+  });
+}
+
+function rrbRows() {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return rrbItems().filter(e => (!e.to || e.to >= t) && (!q || e.name.toLowerCase().includes(q))).sort((a, b) => (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+async function loadRailway() {
+  if (!SSC_API) return;
+  try {
+    const r = await fetch(SSC_API.replace(/ssc$/, "railway"), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) rrbFeed = { notices: d.notices.filter(n => n && typeof n.title === "string"), updatedAt: d.updatedAt, note: "" };
+    rrbFeed.note = d.error ? "Some Railway pages could not be reached on the last check." : "";
+    try { localStorage.setItem("examalert:railway", JSON.stringify(rrbFeed)); } catch (e) {}
+  } catch (e) { rrbFeed.note = "Could not refresh Railway notices just now."; }
+  if (state.cat === "Railway" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== BANKING SECTION ===== */
+// List of 16 Dec 2026. Each bank publishes its own advertisements.
+const BANK_SITE = { IBPS: "www.ibps.in", SBI: "sbi.bank.in", RBI: "opportunities.rbi.org.in", NABARD: "www.nabard.org", SEBI: "www.sebi.gov.in", SIDBI: "www.sidbi.in", "Bank of Baroda": "bankofbaroda.bank.in", "Indian Bank": "indianbank.bank.in", "Canara Bank": "canarabank.bank.in" };
+const bk = (bank, name, re, more) => ({ bank, name, re, ...more });
+const rbiB = { lastText: "Notification due February 2027", from: "2027-04-01", to: "2027-06-30", examText: "Phase I: April 2027; Phase II: May/June 2027 (tentative)" };
+const rbiM = { lastText: "Notification due February 2027", from: "2027-03-01", to: "2027-04-30", examText: "March/April 2027 (tentative)" };
+const BANK_LIST = [
+  bk("IBPS", "IBPS PO/MT", /\bPO\b|probationary officer|management trainee/i),
+  bk("IBPS", "IBPS Clerk / CSA", /clerk|\bCSA\b|customer service associate/i),
+  bk("IBPS", "IBPS SO", /specialist officer|\bSO\b|\bSPL\b/i),
+  bk("IBPS", "IBPS RRB PO (Officer Scale I)", /RRB.*(scale[ -]?I\b|officer)/i),
+  bk("IBPS", "IBPS RRB Officer Scale II & III", /RRB.*scale[ -]?(II|III)\b/i),
+  bk("IBPS", "IBPS RRB Office Assistant (2026 cycle)", /RRB.*office assistant/i, { lastDate: "2026-09-21", from: "2027-01-30", to: "2027-01-30", examText: "Mains: 30 Jan 2027 (tentative)" }),
+  bk("SBI", "SBI PO", /probationary officer|\bPO\b/i),
+  bk("SBI", "SBI Clerk (Junior Associates)", /junior associate|clerk/i),
+  bk("SBI", "SBI Specialist Cadre Officer (SCO)", /specialist cadre/i, { lastText: "Depends on vacancy", examText: "Depends on vacancy" }),
+  bk("SBI", "SBI Circle Based Officer (CBO)", /circle based|\bCBO\b/i),
+  bk("RBI", "RBI Grade B – General", /grade\W{0,3}B\b.*general/i, rbiB),
+  bk("RBI", "RBI Grade B – DEPR", /\bDEPR\b/i, rbiB),
+  bk("RBI", "RBI Grade B – DSIM", /\bDSIM\b/i, rbiB),
+  bk("RBI", "RBI Grade A – General (2027)", /grade\W{0,3}A\b/i, { lastText: "Notification due July 2027", from: "2027-09-01", to: "2027-09-30", examText: "September 2027 (tentative)" }),
+  bk("RBI", "RBI Manager – Technical (Civil)", /technical.*civil/i, rbiM),
+  bk("RBI", "RBI Manager – Technical (Electrical)", /technical.*electrical/i, rbiM),
+  bk("RBI", "RBI Legal Officer Grade B", /legal officer/i, rbiM),
+  bk("RBI", "RBI Assistant Manager – Protocol & Security", /protocol/i, rbiM),
+  bk("RBI", "RBI Assistant Manager – Rajbhasha", /rajbhasha/i, rbiM),
+  bk("NABARD", "NABARD Grade A – Assistant Manager", /grade\W{0,3}A\b|assistant manager/i),
+  bk("NABARD", "NABARD Grade B – Manager", /grade\W{0,3}B\b/i),
+  bk("SEBI", "SEBI Grade A – Assistant Manager", /grade\W{0,3}A\b|assistant manager/i),
+  bk("SIDBI", "SIDBI Grade A – Assistant Manager", /grade\W{0,3}A\b|assistant manager/i),
+  bk("SIDBI", "SIDBI Grade B – Manager", /grade\W{0,3}B\b/i),
+  bk("RBI", "RBI Assistant", /recruitment.*\bassistants?\b(?!\s*manager)/i),
+  bk("RBI", "RBI Grade A – General (PY 2026)", null, { lastDate: "2026-12-24", from: "2027-01-18", to: "2027-01-18", examText: "18 Jan 2027" }),
+  bk("SBI", "SBI Apprentice", /apprentice/i),
+  bk("Bank of Baroda", "Bank of Baroda Apprentice", null),
+  bk("Indian Bank", "Indian Bank Apprentice", null),
+  bk("Canara Bank", "Canara Bank Apprentice", null)
+];
+
+let bankFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:banking") || "null"); if (s && Array.isArray(s.notices)) bankFeed = s; } catch (e) {}
+
+function bankItems() {
+  const today = sscToday();
+  return BANK_LIST.map(x => {
+    // Only notices that name 2027 (or 2027-28) are attached, so older advertisements are left out.
+    const news = x.re ? bankFeed.notices.filter(n => n.bank === x.bank && x.re.test(n.title) && /2027/.test(n.title)) : [];
+    const item = { name: x.name, org: x.bank, site: BANK_SITE[x.bank], startDate: null, lastDate: x.lastDate || null, lastText: x.lastText, from: x.from || null, to: x.to || null, examText: x.examText || "Not announced", news };
+    news.forEach(n => {
+      const i = n.info || {};
+      if (i.lastDate && i.lastDate >= today) item.lastDate = i.lastDate;
+      if (i.from && i.from >= today) Object.assign(item, { from: i.from, to: i.to, examText: fmt(i.from) + " (see notice)" });
+    });
+    return item;
+  });
+}
+
+function bankRows() {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return bankItems().filter(e => (!e.to || e.to >= t) && (!q || e.name.toLowerCase().includes(q))).sort((a, b) => (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+async function loadBanking() {
+  if (!SSC_API) return;
+  try {
+    const r = await fetch(SSC_API.replace(/ssc$/, "banking"), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) bankFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    bankFeed.note = d.error ? "Some bank websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:banking", JSON.stringify(bankFeed)); } catch (e) {}
+  } catch (e) { bankFeed.note = "Could not refresh bank notices just now."; }
+  if (state.cat === "Banking" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== DEFENCE SECTION ===== */
+// List of 16 Dec 2026. NDA and CDS come from the UPSC list above, so they update with UPSC.
+const DEF_SITE = { "Air Force": "careerairforce.gov.in", Army: "joinindianarmy.nic.in", Navy: "www.joinindiannavy.gov.in", "Coast Guard": "joinindiancoastguard.cdac.in" };
+const df = (group, name, re, more) => ({ group, name, re, ...more });
+const DEF_LIST = [
+  df("Air Force", "AFCAT 01/2027 (Flying & Ground Duty)", /AFCAT\W*0?1\s*\/\s*2027/i, { lastDate: "2026-12-18", from: "2027-01-31", to: "2027-01-31", examText: "31 Jan 2027" }),
+  df("Air Force", "AFCAT 02/2027", /AFCAT\W*0?2\s*\/\s*2027/i),
+  df("Air Force", "Agniveervayu Intake 2027", /agniveer\s*vayu/i),
+  df("Army", "Army Agniveer Common Entrance Exam (CEE)", /agniveer|\bCEE\b|common entrance/i),
+  df("Army", "JCO Religious Teacher", /religious teacher/i),
+  df("Army", "Sepoy Pharma", /sepoy pharma/i),
+  df("Army", "Havildar Education", /havildar.*education/i),
+  df("Army", "Technical Entry Scheme (TES)", /technical entry|\bTES\b/i),
+  df("Army", "NCC Special Entry", /\bNCC\b.*entry/i),
+  df("Navy", "Agniveer SSR", /agniveer.*\bSSR\b/i),
+  df("Navy", "Agniveer MR", /agniveer.*\bMR\b/i),
+  df("Navy", "SSR Medical Assistant", /medical assistant/i),
+  df("Navy", "Officer Entry / INET", /\bINET\b|officer entry/i),
+  df("Coast Guard", "Navik (General Duty)", /navik.*(general duty|\bGD\b)/i),
+  df("Coast Guard", "Navik (Domestic Branch)", /navik.*(domestic|\bDB\b)/i),
+  df("Coast Guard", "Yantrik", /yantrik/i),
+  df("Coast Guard", "Assistant Commandant", /assistant commandant/i)
+];
+
+let defFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:defence") || "null"); if (s && Array.isArray(s.notices)) defFeed = s; } catch (e) {}
+state.dsub = "All";
+
+function defItems() {
+  const today = sscToday();
+  const upsc = upscItems().filter(e => /NDA|CDS/.test(e.name)).map(e => ({ ...e, group: "NDA & CDS" }));
+  return upsc.concat(DEF_LIST.map(x => {
+    // Attach notices from the same force that name 2027.
+    const news = defFeed.notices.filter(n => (n.bank === x.group || (x.group === "Air Force" && n.bank === "Agniveervayu")) && x.re.test(n.title) && /2027/.test(n.title));
+    const item = { name: x.name, group: x.group, org: x.group, site: DEF_SITE[x.group], startDate: null, lastDate: x.lastDate || null, from: x.from || null, to: x.to || null, examText: x.examText || "Notification awaited", lastText: x.lastDate ? null : "Notification awaited", news };
+    news.forEach(n => {
+      const i = n.info || {};
+      if (i.lastDate && i.lastDate >= today) item.lastDate = i.lastDate;
+      if (i.from && i.from >= today) Object.assign(item, { from: i.from, to: i.to, examText: fmt(i.from) + " (see notice)" });
+    });
+    return item;
+  }));
+}
+
+function defRows() {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return defItems().filter(e => (!e.to || e.to >= t) && (!q || e.name.toLowerCase().includes(q))).sort((a, b) => (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+function defChips(L) {
+  const bar = el("div", "chips"); bar.style.gridColumn = "1 / -1"; bar.style.padding = "0";
+  ["All", "NDA & CDS", "Air Force", "Army", "Navy", "Coast Guard"].forEach(k => {
+    const b = el("button", "chip" + (state.dsub === k ? " on" : ""), k);
+    b.onclick = () => { state.dsub = k; renderList(); };
+    bar.appendChild(b);
+  });
+  L.appendChild(bar);
+}
+
+async function loadDefence() {
+  if (!SSC_API) return;
+  try {
+    const r = await fetch(SSC_API.replace(/ssc$/, "defence"), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) defFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    defFeed.note = d.error ? "Some defence websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:defence", JSON.stringify(defFeed)); } catch (e) {}
+  } catch (e) { defFeed.note = "Could not refresh defence notices just now."; }
+  if (state.cat === "Defence" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== POLICE SECTION ===== */
+// List of 16 Dec 2026. Central dates come from the SSC and UPSC lists above, so they update with those feeds.
+// State entries are recruitment categories to watch. They show "Notification awaited" until a dated
+// notice is found on the official site, then the last date and exam date fill in by themselves.
+// Paste the address of your police feed here, e.g. "https://examalert-feeds.yourname.workers.dev/api/police".
+// Leave it empty if the /police route is on the same Worker as SSC_API.
+const POLICE_API = "";
+const CON = /constable|\bLRD\b|lokrakshak|\bPC\b/i, SIK = /sub[- ]?inspector|\bPSI\b|\bSI\b/i;
+const POL_KIND = {
+  con: t => CON.test(t) && !SIK.test(t),
+  si: t => SIK.test(t),
+  both: t => CON.test(t) || SIK.test(t),
+  dcon: t => CON.test(t) && !/head/i.test(t),
+  dhc: t => /head constable/i.test(t),
+  dasi: t => /\bASI\b|assistant sub[- ]?inspector|steno/i.test(t)
+};
+// [state, state pattern, authority, official site, constable name, SI name or null]
+const POL_STATES = [
+  ["Uttar Pradesh", /\bUP\b|uttar pradesh|UPPRPB/i, "UP Police", "uppbpb.gov.in", "UP Police Constable", "UP Police Sub-Inspector"],
+  ["Bihar", /bihar|\bCSBC\b|\bBPSSC\b/i, "Bihar Police", "csbc.bihar.gov.in", "Bihar Police Constable", "Bihar Police SI"],
+  ["Rajasthan", /rajasthan/i, "Rajasthan Police", "police.rajasthan.gov.in", "Rajasthan Police Constable", "Rajasthan Police SI"],
+  ["Gujarat", /gujarat|\bGPRB\b/i, "Gujarat Police", "ojas.gujarat.gov.in", "Gujarat Police LRD Constable", "Gujarat Police PSI"],
+  ["Madhya Pradesh", /madhya pradesh|\bMP\b|MPESB/i, "MP Police", "esb.mp.gov.in", "MP Police Constable", "MP Police SI"],
+  ["Maharashtra", /maharashtra/i, "Maharashtra Police", "www.mahapolice.gov.in", "Maharashtra Police Constable", "Maharashtra Police SI"],
+  ["Haryana", /haryana|\bHSSC\b/i, "Haryana Police", "hssc.gov.in", "Haryana Police Constable", "Haryana Police SI"],
+  ["Punjab", /punjab/i, "Punjab Police", "punjabpolice.gov.in", "Punjab Police Constable", "Punjab Police SI"],
+  ["Karnataka", /karnataka|\bKSP\b/i, "Karnataka Police", "ksp.karnataka.gov.in", "Karnataka Police Constable", "Karnataka Police PSI"],
+  ["Tamil Nadu", /tamil nadu|TNUSRB/i, "TNUSRB", "www.tnusrb.tn.gov.in", "TNUSRB Constable", "TNUSRB SI"],
+  ["Telangana", /telangana|\bTGPRB\b|\bTSLPRB\b/i, "Telangana Police", "tgprb.in", "Telangana Police Constable", "Telangana Police SI"],
+  ["Andhra Pradesh", /andhra|\bAP\b/i, "AP Police", "slprb.ap.gov.in", "AP Police Constable", "AP Police SI"],
+  ["West Bengal", /west bengal|\bWB\b|WBPRB|\bWBP\b/i, "WB Police", "prb.wb.gov.in", "WB Police Constable", "WB Police SI"],
+  ["Assam", /assam/i, "Assam Police", "slprbassam.in", "Assam Police Constable", "Assam Police SI"],
+  ["Odisha", /odisha|orissa/i, "Odisha Police", "odishapolice.gov.in", "Odisha Police Constable", "Odisha Police SI"],
+  ["Jharkhand", /jharkhand|\bJSSC\b/i, "Jharkhand Police", "jssc.nic.in", "Jharkhand Police Constable", null],
+  ["Chhattisgarh", /chhattisgarh|\bCG\b/i, "CG Police", "cgpolice.gov.in", "CG Police Constable", null],
+  ["Himachal Pradesh", /himachal|\bHP\b/i, "HP Police", "hppolice.gov.in", "HP Police Constable", null],
+  ["Uttarakhand", /uttarakhand/i, "Uttarakhand Police", "uttarakhandpolice.uk.gov.in", "Uttarakhand Police Constable", null],
+  ["Jammu & Kashmir", /jammu|kashmir|\bJK\b|JKSSB/i, "JK Police", "jkpolice.gov.in", "JK Police Constable", null],
+  ["Goa", /\bgoa\b/i, "Goa Police", "goapolice.gov.in", "Goa Police Constable", null],
+  ["Kerala", /kerala/i, "Kerala Police", "keralapsc.gov.in", "Kerala Police Constable / SI", null, "both"]
+];
+const POL_DELHI = [
+  ["Delhi Police Constable (2027)", "dcon"],
+  ["Delhi Police Head Constable (2027)", "dhc"],
+  ["Delhi Police ASI / Stenographer (2027)", "dasi"]
+];
+const POL_GROUPS = ["All", "Central & CAPF", "Delhi Police", "State Police"];
+
+let policeFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:police") || "null"); if (s && Array.isArray(s.notices)) policeFeed = s; } catch (e) {}
+state.psub = "All"; state.pst = "All";
+
+// Notices that fit this exam, and are for the 2027 cycle (or are new since Dec 2026).
+function polNews(stRe, kind) {
+  const t = sscToday();
+  return policeFeed.notices.filter(n => {
+    const s = n.title + " " + (n.bank || "");
+    return stRe.test(s) && POL_KIND[kind](n.title)
+      && (/2027|2026\s?[-–\/]\s?27/.test(n.title) || (n.date && n.date >= "2026-12-01") || (n.info && n.info.lastDate >= t));
+  });
+}
+
+function polMake(base, news) {
+  const today = sscToday();
+  const item = { startDate: null, lastDate: null, from: null, to: null, examText: "Notification awaited", lastText: "Notification awaited", ...base, news };
+  news.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")).forEach(n => {
+    const i = n.info || {};
+    if (i.startDate) item.startDate = i.startDate;
+    if (i.lastDate && i.lastDate >= today) item.lastDate = i.lastDate;
+    if (i.from && i.from >= today) Object.assign(item, { from: i.from, to: i.to || i.from, examText: fmt(i.from) + (i.to && i.to !== i.from ? " to " + fmt(i.to) : "") + " (see notice)" });
+  });
+  return item;
+}
+
+function policeItems() {
+  const ssc = sscItems(), upsc = upscItems(), out = [];
+  const pick = (arr, re) => arr.find(e => re.test(e.name));
+  const wait = e => (e.examText === "Not announced" || !e.examText) ? "Notification awaited" : e.examText;
+
+  const gd = pick(ssc, /GD Constable 2027/);
+  if (gd) out.push({ ...gd, group: "Central & CAPF", name: "SSC GD Constable – CAPFs, NIA, SSF & Assam Rifles (2027)", lastText: "October 2026 (SSC calendar; exact date not confirmed)", examText: gd.examText });
+  const cpo = pick(ssc, /CPO 2027/);
+  if (cpo) out.push({ ...cpo, group: "Central & CAPF", name: "SSC CPO – SI in Delhi Police & CAPFs (2027)", lastText: "Notification awaited", examText: wait(cpo) });
+  [[/Central Armed Police/, "UPSC CAPF Assistant Commandant (2027)"],
+   [/CISF/, "CISF Assistant Commandant (Executive) LDCE 2027 · departmental, not open to all"],
+   [/CBI/, "CBI Deputy Superintendent of Police LDCE · departmental, not open to all"]
+  ].forEach(([re, name]) => { const u = pick(upsc, re); if (u) out.push({ ...u, group: "Central & CAPF", name }); });
+
+  POL_DELHI.forEach(([name, kind]) => out.push(polMake(
+    { group: "Delhi Police", name, org: "Delhi Police", site: "ssc.gov.in" },
+    polNews(/delhi police/i, kind))));
+
+  POL_STATES.forEach(([st, re, org, site, con, si, kind]) => {
+    out.push(polMake({ group: "State Police", st, name: con, org, site }, polNews(re, kind || "con")));
+    if (si) out.push(polMake({ group: "State Police", st, name: si, org, site }, polNews(re, "si")));
+  });
+  return out;
+}
+
+// all = true skips the chip filters (used by the Saved tab).
+function policeRows(all) {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return policeItems()
+    .filter(e => (!e.to || e.to >= t)
+      && (all || state.psub === "All" || e.group === state.psub)
+      && (all || state.psub !== "State Police" || state.pst === "All" || e.st === state.pst)
+      && (!q || (e.name + " " + (e.st || "") + " " + e.news.map(n => n.title).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => sscState(a)[0] - sscState(b)[0] || (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+function polChips(L) {
+  const row = (items, cur, pick) => {
+    const bar = el("div", "chips"); bar.style.gridColumn = "1 / -1"; bar.style.padding = "0";
+    items.forEach(k => { const b = el("button", "chip" + (cur === k ? " on" : ""), k); b.onclick = () => pick(k); bar.appendChild(b); });
+    L.appendChild(bar);
+  };
+  row(POL_GROUPS, state.psub, k => { state.psub = k; state.pst = "All"; renderList(); });
+  if (state.psub === "State Police") row(["All"].concat(POL_STATES.map(s => s[0])), state.pst, k => { state.pst = k; renderList(); });
+}
+
+async function loadPolice() {
+  const url = POLICE_API || (SSC_API && SSC_API.replace(/ssc$/, "police"));
+  if (!url) return;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) policeFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    policeFeed.note = d.error ? "Some police websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:police", JSON.stringify(policeFeed)); } catch (e) {}
+  } catch (e) { policeFeed.note = "Could not refresh police notices just now."; }
+  if (state.cat === "Police" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== TEACHING SECTION ===== */
+// List of 16 Dec 2026. Each card is one exam category. Dates fill in by themselves when the official
+// site publishes a dated notice; until then it shows "Notification awaited".
+// Paste the address of your teaching feed here, e.g. "https://examalert-feeds.yourname.workers.dev/api/teaching".
+// Leave it empty if the /teaching route is on the same Worker as SSC_API.
+const TEACH_API = "";
+const TEACH_KIND = /teacher|\bTET\b|\b[A-Z]{0,4}TET\b|\bTAT\b|TAIT|\bDSC\b|REET|\bPRT\b|\bTGT\b|\bPGT\b|lecturer|headmaster|head teacher|master cadre|\bETT\b/i;
+// [name, title pattern, official site]
+const TEACH_NAT = [
+  ["CTET 2027 (CBSE)", /\bCTET\b|central teacher eligibility/i, "ctet.nic.in"],
+  ["UGC NET June 2027 (NTA)", t => /UGC[- ]?NET/i.test(t) && /june/i.test(t), "ugcnet.nta.ac.in"],
+  ["UGC NET December 2027 (NTA)", t => /UGC[- ]?NET/i.test(t) && /december|\bdec\b/i.test(t), "ugcnet.nta.ac.in"],
+  ["KVS Teacher Recruitment – PRT, TGT, PGT", t => /\bKVS\b|kendriya vidyalaya/i.test(t) && /PRT|TGT|PGT|teacher|recruitment/i.test(t), "kvsangathan.nic.in"],
+  ["NVS Teacher Recruitment – TGT, PGT, Misc.", t => /\bNVS\b|navodaya/i.test(t) && /TGT|PGT|teacher|misc|recruitment/i.test(t), "navodaya.gov.in"],
+  ["EMRS Teacher Recruitment – TGT, PGT, Principal (NESTS)", /\bEMRS\b|\bNESTS\b|eklavya/i, "nests.tribal.gov.in"],
+  ["DSSSB PRT / TGT / PGT", t => /DSSSB/i.test(t) && /PRT|TGT|PGT|teacher/i.test(t), "dsssb.delhi.gov.in"],
+  ["NITTT – technical-teacher training exam (NTA)", /NITTT|technical teacher/i, "nta.gov.in", { from: "2027-02-26", to: "2027-03-07", examText: "26–27 Feb and 5 & 7 Mar 2027 (tentative, NTA calendar)" }]
+];
+// [state, state pattern, exams, official site]
+const TEACH_STATES = [
+  ["Uttar Pradesh", /\bUP\b|uttar pradesh|UPTET/i, "UPTET, Assistant Teacher, TGT, PGT", "updeled.gov.in"],
+  ["Rajasthan", /rajasthan|REET/i, "REET, Senior Teacher, School Lecturer", "rpsc.rajasthan.gov.in"],
+  ["Bihar", /bihar|\bBPSC\b|\bSTET\b/i, "Bihar STET, BPSC Teacher, Head Teacher, Headmaster", "bpsc.bihar.gov.in"],
+  ["Gujarat", /gujarat|\bGSEB\b|\bTAT\b/i, "TET-I, TET-II, TAT", "gseb.org"],
+  ["Madhya Pradesh", /madhya pradesh|\bMP\b|MPESB/i, "MP TET / Primary and Middle School Teacher", "esb.mp.gov.in"],
+  ["Maharashtra", /maharashtra|MAHA ?TET|\bTAIT\b/i, "MAHA TET, TAIT and teacher recruitment", "mscepune.in"],
+  ["Haryana", /haryana|\bHTET\b|\bHSSC\b/i, "HTET, PRT, TGT, PGT", "bseh.org.in"],
+  ["Punjab", /punjab|PSTET/i, "PSTET, Master Cadre, ETT", "pseb.ac.in"],
+  ["Himachal Pradesh", /himachal|\bHP\b/i, "HP TET, TGT recruitment", "hpbose.org"],
+  ["Uttarakhand", /uttarakhand|\bUTET\b/i, "UTET, Assistant Teacher, Lecturer", "ubse.uk.gov.in"],
+  ["Jharkhand", /jharkhand|\bJTET\b|\bJSSC\b/i, "JTET, Teacher Recruitment", "jssc.nic.in"],
+  ["Chhattisgarh", /chhattisgarh|\bCG\b/i, "CG TET, Teacher Recruitment", "vyapam.cgstate.gov.in"],
+  ["Odisha", /odisha|\bOTET\b|OSSTET/i, "OTET, OSSTET, Teacher Recruitment", "bseodisha.ac.in"],
+  ["West Bengal", /west bengal|\bWB\b|WBSSC/i, "WB TET, WBSSC Assistant Teacher", "wbssc.gov.in"],
+  ["Assam", /assam/i, "Assam TET, Graduate Teacher, Post Graduate Teacher", "dee.assam.gov.in"],
+  ["Karnataka", /karnataka|KARTET/i, "KARTET, Graduate Primary Teacher", "schooleducation.karnataka.gov.in"],
+  ["Tamil Nadu", /tamil nadu|TNTET|\bTRB\b/i, "TNTET, TRB Graduate Teacher, PG Assistant", "trb.tn.gov.in"],
+  ["Kerala", /kerala|\bKTET\b/i, "KTET, Kerala PSC Teacher Recruitment", "keralapsc.gov.in"],
+  ["Telangana", /telangana|\bTG ?TET\b|\bTGDSC\b/i, "TG TET, DSC Teacher Recruitment", "schooledu.telangana.gov.in"],
+  ["Andhra Pradesh", /andhra|\bAP\b/i, "AP TET, AP DSC", "apdsc.apcfss.in"]
+];
+const TEACH_GROUPS = ["All", "National", "State"];
+
+let teachFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:teaching") || "null"); if (s && Array.isArray(s.notices)) teachFeed = s; } catch (e) {}
+state.tsub = "All"; state.tst = "All";
+
+// Notices that fit this exam and are for the 2027 cycle (or are new since Dec 2026).
+function teachNews(test, needKind) {
+  const t = sscToday();
+  const match = test instanceof RegExp ? s => test.test(s) : test;
+  return teachFeed.notices.filter(n => {
+    const s = n.title + " " + (n.bank || "");
+    return match(s) && (!needKind || TEACH_KIND.test(n.title))
+      && (/2027|2026\s?[-–\/]\s?27/.test(n.title) || (n.date && n.date >= "2026-12-01") || (n.info && n.info.lastDate >= t));
+  });
+}
+
+// A card can cover several posts of one state, so the soonest open deadline and soonest exam are shown.
+function teachMake(base, news) {
+  const today = sscToday();
+  const item = { startDate: null, lastDate: null, from: null, to: null, examText: "Notification awaited", lastText: "Notification awaited", ...base, news };
+  const infos = news.map(n => n.info || {});
+  const open = infos.filter(i => i.lastDate && i.lastDate >= today).sort((a, b) => a.lastDate.localeCompare(b.lastDate))[0];
+  if (open) { item.lastDate = open.lastDate; if (open.startDate) item.startDate = open.startDate; }
+  const ex = infos.filter(i => i.from && i.from >= today).sort((a, b) => a.from.localeCompare(b.from))[0];
+  if (ex) Object.assign(item, { from: ex.from, to: ex.to || ex.from, examText: fmt(ex.from) + (ex.to && ex.to !== ex.from ? " to " + fmt(ex.to) : "") + " (see notice)" });
+  return item;
+}
+
+function teachItems() {
+  const out = [];
+  TEACH_NAT.forEach(([name, test, site, fixed]) => out.push(teachMake(
+    { group: "National", name, org: name.replace(/^.*\((.*)\)$/, "$1"), site, ...(fixed || {}) }, teachNews(test, false))));
+  TEACH_STATES.forEach(([st, re, exams, site]) => out.push(teachMake(
+    { group: "State", st, name: st + " – " + exams, org: st + " teaching", site }, teachNews(re, true))));
+  return out;
+}
+
+function teachRows(all) {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return teachItems()
+    .filter(e => (!e.to || e.to >= t)
+      && (all || state.tsub === "All" || e.group === state.tsub)
+      && (all || state.tsub !== "State" || state.tst === "All" || e.st === state.tst)
+      && (!q || (e.name + " " + e.news.map(n => n.title).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => sscState(a)[0] - sscState(b)[0] || (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+function teachChips(L) {
+  const row = (items, cur, pick) => {
+    const bar = el("div", "chips"); bar.style.gridColumn = "1 / -1"; bar.style.padding = "0";
+    items.forEach(k => { const b = el("button", "chip" + (cur === k ? " on" : ""), k); b.onclick = () => pick(k); bar.appendChild(b); });
+    L.appendChild(bar);
+  };
+  row(TEACH_GROUPS, state.tsub, k => { state.tsub = k; state.tst = "All"; renderList(); });
+  if (state.tsub === "State") row(["All"].concat(TEACH_STATES.map(s => s[0])), state.tst, k => { state.tst = k; renderList(); });
+}
+
+async function loadTeaching() {
+  const url = TEACH_API || (SSC_API && SSC_API.replace(/ssc$/, "teaching"));
+  if (!url) return;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) teachFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    teachFeed.note = d.error ? "Some teaching websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:teaching", JSON.stringify(teachFeed)); } catch (e) {}
+  } catch (e) { teachFeed.note = "Could not refresh teaching notices just now."; }
+  if (state.cat === "Teaching" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== OTHER EXAMS SECTION ===== */
+// List of 16 Dec 2026. UPSC dates come from the UPSC list above, so they update with the UPSC feed.
+// TNPSC and state dates are the published or proposed ones; a dated notice on the official site replaces them.
+// Category cards show "Notification awaited" until an official notice with dates is found.
+// Paste the address of your "others" feed here, e.g. "https://examalert-feeds.yourname.workers.dev/api/others".
+// Leave it empty if the /others route is on the same Worker as SSC_API.
+const OTH_API = "";
+const tn = (name, re, date, more) => ({ group: "Official calendar", name: "TNPSC " + name, bank: "TNPSC", re, from: date, to: date, examText: fmt(date) + " (tentative, TNPSC planner)", lastText: "Not announced (see detailed notification)", site: "www.tnpsc.gov.in", ...more });
+const OTH_FIXED = [
+  tn("Combined Technical Services (Diploma / ITI)", s => /technical/i.test(s) && /diploma|\bITI\b/i.test(s), "2027-06-20"),
+  tn("Assistant Public Prosecutor Grade II (Prelims)", /prosecutor/i, "2027-08-08"),
+  tn("Combined Technical Services (Non-Interview Posts)", s => /technical/i.test(s) && /non[- ]?interview/i.test(s), "2027-09-05"),
+  tn("Group I Services (Prelims)", /\bgroup[- ]?(I|1)\b/i, "2027-10-03"),
+  tn("Combined Technical Services (Interview Posts)", s => /technical/i.test(s) && /interview/i.test(s) && !/non[- ]?interview/i.test(s), "2027-11-06"),
+  tn("Group IV Services", /\bgroup[- ]?(IV|4)\b/i, "2027-12-11"),
+  tn("Group II / IIA Services (Prelims)", /\bgroup[- ]?(II|2)(A\b|\b)|\bIIA\b/i, "2028-01-08"),
+  { group: "State commissions", name: "BPSC 72nd Combined Competitive Exam (Prelims)", re: s => /BPSC|bihar public/i.test(s) && /\b72(nd)?\b/.test(s), from: "2027-01-17", to: "2027-01-17", examText: "17 Jan 2027 (tentative)", lastText: "Previous application cycle", site: "bpsc.bihar.gov.in", bank: "BPSC" },
+  { group: "State commissions", name: "MPPSC State Service / State Forest Service (Prelims)", re: s => /MPPSC|madhya pradesh public/i.test(s) && /prelim/i.test(s) && /state service|forest|\bSSE\b/i.test(s), from: "2027-01-24", to: "2027-01-24", examText: "24 Jan 2027 (proposed)", lastText: "Not announced", site: "mppsc.mp.gov.in", bank: "MPPSC" },
+  { group: "State commissions", name: "MPPSC State Forest Service (Mains)", re: s => /MPPSC|madhya pradesh public/i.test(s) && /forest/i.test(s) && /main/i.test(s), from: "2027-04-25", to: "2027-04-25", examText: "25 Apr 2027 (proposed)", lastText: "Not applicable to fresh applicants", site: "mppsc.mp.gov.in", bank: "MPPSC" },
+  { group: "State commissions", name: "Rajasthan RAS 2026 (Mains)", re: s => /RPSC|rajasthan/i.test(s) && /\bRAS\b|administrative/i.test(s) && /main/i.test(s), from: "2027-05-01", to: "2027-05-02", examText: "1–2 May 2027", lastText: "Previous application cycle", site: "rpsc.rajasthan.gov.in", bank: "RPSC" }
+];
+// [name, notice pattern, site, text for cards with no single official site]
+const OTH_WATCH = [
+  ["Judiciary – State Judicial Services, Civil Judge, District Judge", /judicial|judiciary|civil judge|district judge|high court/i, null, "No single official site. Check the recruitment page of each High Court (ecourts.gov.in lists them)."],
+  ["Insurance – LIC AAO, LIC Assistant, NIACL AO, NICL AO, GIC Assistant Manager", /\bLIC\b|NIACL|NICL|\bGIC\b|insurance|new india assurance/i, "licindia.in"],
+  ["Regulatory bodies – SEBI Grade A, NABARD Grade A, SIDBI Grade A/B", /SEBI|NABARD|SIDBI/i, "www.sebi.gov.in"],
+  ["Engineering departments – State AE, JE, PWD, Irrigation", /\bAE\b|\bJE\b|assistant engineer|junior engineer|\bPWD\b|irrigation/i, null, "Each state publishes its own notice. Check the state PSC and the department's recruitment page."],
+  ["Medical – AIIMS NORCET, ESIC Nursing Officer, State Medical Officer", /NORCET|AIIMS|\bESIC\b|nursing officer|medical officer/i, "www.aiimsexams.ac.in"],
+  ["Research organisations – ISRO, DRDO, BARC, CSIR", /\bISRO\b|\bDRDO\b|\bBARC\b|\bCSIR\b/i, null, "Check isro.gov.in and drdo.gov.in. BARC and CSIR post on their own sites."],
+  ["Forest & Environment – State Forest Service, Forest Guard, Wildlife Guard", /forest guard|forest service|wildlife|forester/i, null, "Each state publishes its own notice. Check the state forest department and PSC."],
+  ["Legal services – Assistant Public Prosecutor, Law Officer", /prosecutor|law officer/i, null, "Each state publishes its own notice. Check the state PSC and the law department."],
+  ["State departments – Revenue Inspector, Patwari, Accountant, VDO", /revenue inspector|patwari|accountant|village development|\bVDO\b|gram sevak/i, null, "Each state publishes its own notice. Check the state recruitment board or department page."],
+  ["Public-sector companies – ONGC, IOCL, NTPC, BHEL, GAIL", /\bONGC\b|\bIOCL\b|indian oil|\bNTPC\b|\bBHEL\b|\bGAIL\b/i, null, "Check each company's careers page: ongcindia.com, iocl.com, ntpc.co.in, bhel.in, gailonline.com."]
+];
+const OTH_GROUPS = ["All", "Official calendar", "State commissions", "Categories to watch"];
+
+let othFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:others") || "null"); if (s && Array.isArray(s.notices)) othFeed = s; } catch (e) {}
+state.osub = "All";
+
+function othNews(test) {
+  const t = sscToday();
+  const match = test instanceof RegExp ? s => test.test(s) : test;
+  return othFeed.notices.filter(n => match(n.title + " " + (n.bank || ""))
+    && (/2027|2026\s?[-–\/]\s?27/.test(n.title) || (n.date && n.date >= "2026-12-01") || (n.info && n.info.lastDate >= t)));
+}
+
+function othItems() {
+  const out = [], upsc = upscItems();
+  [/Geo-Scientist \(Prelims\)/, /Engineering Services \(Prelims\)/, /Economic Service/, /Medical Services/].forEach(re => {
+    const u = upsc.find(e => re.test(e.name));
+    if (u) out.push({ ...u, group: "Official calendar" });
+  });
+  OTH_FIXED.forEach(x => { const { re, ...base } = x; out.push(teachMake(base, othNews(re))); });
+  OTH_WATCH.forEach(([name, re, site, noSite]) => out.push(teachMake(
+    { group: "Categories to watch", name, org: "Government", ...(site ? { site } : {}), ...(noSite ? { noSite } : {}) }, othNews(re))));
+  return out;
+}
+
+function othRows(all) {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return othItems()
+    .filter(e => (!e.to || e.to >= t) && (all || state.osub === "All" || e.group === state.osub)
+      && (!q || (e.name + " " + e.news.map(n => n.title).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => sscState(a)[0] - sscState(b)[0] || (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+function othChips(L) {
+  const bar = el("div", "chips"); bar.style.gridColumn = "1 / -1"; bar.style.padding = "0";
+  OTH_GROUPS.forEach(k => { const b = el("button", "chip" + (state.osub === k ? " on" : ""), k); b.onclick = () => { state.osub = k; renderList(); }; bar.appendChild(b); });
+  L.appendChild(bar);
+}
+
+async function loadOthers() {
+  const url = OTH_API || (SSC_API && SSC_API.replace(/ssc$/, "others"));
+  if (!url) return;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) othFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    othFeed.note = d.error ? "Some websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:others", JSON.stringify(othFeed)); } catch (e) {}
+  } catch (e) { othFeed.note = "Could not refresh notices just now."; }
+  if (state.cat === "Other" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== NTA SECTION ===== */
+// List of 16 Dec 2026, from NTA's 2027 information. Dates marked tentative are NTA's own planned dates.
+// A dated notice on the official NTA site replaces them automatically. The four NET cycles stay on
+// "Expected" until an official 2027 notice with dates is found.
+// Paste the address of your NTA feed here, e.g. "https://examalert-feeds.yourname.workers.dev/api/nta".
+// Leave it empty if the /nta route is on the same Worker as SSC_API.
+const NTA_API = "";
+const NTA_GROUPS = ["All", "Published schedule", "Expected – dates awaited"];
+const NTA_WAIT = "Expected – official dates awaited";
+const nt = (group, name, re, site, more) => ({ group, name, re, site, org: "NTA", ...more });
+const NTA_LIST = [
+  nt("Published schedule", "JEE Main 2027 – Session 1", s => /JEE[- ]?Main/i.test(s) && /session[- ]?(1|I)\b|january/i.test(s), "jeemain.nta.nic.in",
+    { from: "2027-01-22", to: "2027-01-30", examText: "22–24 and 28–30 Jan 2027 (tentative)", lastText: "Check the official notice (deadline not verified)" }),
+  nt("Published schedule", "JEE Main 2027 – Session 2", s => /JEE[- ]?Main/i.test(s) && /session[- ]?(2|II)\b|april/i.test(s), "jeemain.nta.nic.in",
+    { from: "2027-04-02", to: "2027-04-07", examText: "2–7 Apr 2027 (tentative)", lastText: "Not announced" }),
+  nt("Published schedule", "CUET PG 2027", /CUET[- ]?PG/i, "exams.nta.ac.in/CUET-PG/",
+    { from: "2027-03-01", to: "2027-03-25", examText: "1–5, 8, 12–20 and 24–25 Mar 2027 (tentative)", lastText: "Not announced" }),
+  nt("Published schedule", "CUET UG 2027", /CUET[- ]?UG/i, "cuet.nta.nic.in",
+    { from: "2027-05-01", to: "2027-06-30", examText: "May–June 2027 (planned window)", lastText: "Not announced" }),
+  nt("Published schedule", "NEET UG 2027", s => /NEET/i.test(s) && !/NEET[- ]?PG|\bPG\b/i.test(s), "neet.nta.nic.in",
+    { from: "2027-05-02", to: "2027-05-02", examText: "First Sunday of May 2027 (planned)", lastText: "Not announced" }),
+  nt("Expected – dates awaited", "UGC NET June 2027", s => /UGC[- ]?NET/i.test(s) && !/CSIR/i.test(s) && /june/i.test(s), "ugcnet.nta.ac.in", { need: true, examText: NTA_WAIT, lastText: NTA_WAIT }),
+  nt("Expected – dates awaited", "UGC NET December 2027", s => /UGC[- ]?NET/i.test(s) && !/CSIR/i.test(s) && /december|\bdec\b/i.test(s), "ugcnet.nta.ac.in", { need: true, examText: NTA_WAIT, lastText: NTA_WAIT }),
+  nt("Expected – dates awaited", "CSIR-UGC NET June 2027", s => /CSIR/i.test(s) && /june/i.test(s), "csirnet.nta.ac.in", { need: true, examText: NTA_WAIT, lastText: NTA_WAIT }),
+  nt("Expected – dates awaited", "CSIR-UGC NET December 2027", s => /CSIR/i.test(s) && /december|\bdec\b/i.test(s), "csirnet.nta.ac.in", { need: true, examText: NTA_WAIT, lastText: NTA_WAIT })
+];
+
+let ntaFeed = { notices: [], updatedAt: null, note: "" };
+try { const s = JSON.parse(localStorage.getItem("examalert:nta") || "null"); if (s && Array.isArray(s.notices)) ntaFeed = s; } catch (e) {}
+state.nsub = "All";
+
+// NET notices must name 2027, so the December 2026 cycle is not mistaken for the 2027 one.
+function ntaNews(x) {
+  const t = sscToday();
+  return ntaFeed.notices.filter(n => x.re instanceof RegExp ? x.re.test(n.title + " " + (n.bank || "")) : x.re(n.title + " " + (n.bank || "")))
+    .filter(n => x.need ? /2027/.test(n.title)
+      : (/2027|2026\s?[-–\/]\s?27/.test(n.title) || (n.date && n.date >= "2026-12-01") || (n.info && n.info.lastDate >= t)));
+}
+
+function ntaItems() {
+  return NTA_LIST.map(x => { const { re, need, ...base } = x; return teachMake(base, ntaNews(x)); });
+}
+
+function ntaRows(all) {
+  const q = state.q.toLowerCase(), t = sscToday();
+  return ntaItems()
+    .filter(e => (!e.to || e.to >= t) && (all || state.nsub === "All" || e.group === state.nsub)
+      && (!q || (e.name + " " + e.news.map(n => n.title).join(" ")).toLowerCase().includes(q)))
+    .sort((a, b) => sscState(a)[0] - sscState(b)[0] || (a.from || "9999").localeCompare(b.from || "9999"));
+}
+
+function ntaChips(L) {
+  const bar = el("div", "chips"); bar.style.gridColumn = "1 / -1"; bar.style.padding = "0";
+  NTA_GROUPS.forEach(k => { const b = el("button", "chip" + (state.nsub === k ? " on" : ""), k); b.onclick = () => { state.nsub = k; renderList(); }; bar.appendChild(b); });
+  L.appendChild(bar);
+}
+
+async function loadNTA() {
+  const url = NTA_API || (SSC_API && SSC_API.replace(/ssc$/, "nta"));
+  if (!url) return;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) ntaFeed = { notices: d.notices.filter(n => n && typeof n.title === "string" && /^https:\/\//.test(n.url)), updatedAt: d.updatedAt, note: "" };
+    ntaFeed.note = d.error ? "Some NTA websites could not be read on the last check." : "";
+    try { localStorage.setItem("examalert:nta", JSON.stringify(ntaFeed)); } catch (e) {}
+  } catch (e) { ntaFeed.note = "Could not refresh NTA notices just now."; }
+  if (state.cat === "NTA" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+
+/* ===== ALL TAB: every section merged ===== */
+// Pulls the rows of every section into one list. Copies of the same exam are shown once:
+// the Police copies of SSC GD, SSC CPO and the UPSC CAPF/CISF/CBI exams, and UGC NET in Teaching (it is in NTA).
+const ASEC = ["SSC", "UPSC", "Railway", "Banking", "Defence", "Police", "Teaching", "NTA", "Other"];
+state.asec = {};
+function allItems() {
+  const q = state.q.toLowerCase(), out = [], seen = new Set();
+  [
+    [sscRows(), "SSC"], [upscRows(), "UPSC"], [rrbRows(), "Railway"], [bankRows(), "Banking"], [defRows(), "Defence"],
+    [policeRows(true).filter(e => e.group !== "Central & CAPF"), "Police"],
+    [teachRows(true).filter(e => !/UGC NET/.test(e.name)), "Teaching"],
+    [ntaRows(true), "NTA"], [othRows(true), "Other"]
+  ].forEach(([rows, cat]) => rows.forEach(e => { if (seen.has(e.name)) return; seen.add(e.name); out.push({ ...e, cat }); }));
+  // Live items from the main feed that are not already in a section list above.
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, ""), keys = out.map(e => norm(e.name));
+  state.all.filter(g => typeof g.url === "string" && g.url.startsWith("https://") && norm(g.name).length > 8
+    && !keys.some(k => k === norm(g.name) || k.includes(norm(g.name)) || norm(g.name).includes(k))
+    && (!q || (g.name + " " + g.org).toLowerCase().includes(q)))
+    .forEach(g => {
+      let site = ""; try { site = new URL(g.url).hostname; } catch (e) { return; }
+      out.push({ name: g.name, org: g.org, cat: g.category, startDate: g.startDate, lastDate: g.lastDate, from: g.examDate, to: g.examDate,
+        examText: g.examDate ? fmt(g.examDate) : "Not announced", lastText: "Not announced", url: g.url, site, news: [] });
+    });
+  // Open applications first (closing soonest), then exams on now or upcoming (soonest first), then categories awaiting dates.
+  const when = e => sscState(e)[0] === 0 ? e.lastDate : (e.from || "9999");
+  return out.sort((a, b) => sscState(a)[0] - sscState(b)[0] || String(when(a)).localeCompare(String(when(b))));
+}
+
+// Black strip: only the next 3 upcoming exams (by exam date), from all sections. Ignores search and filters.
+let tickerShown = "";
+ticker = function () {
+  const q = state.q; state.q = "";
+  let rows; try { rows = allItems(); } finally { state.q = q; }
+  const t = sscToday();
+  const top = rows.filter(e => e.from && e.from >= t && !/^SAMPLE:/.test(e.name))
+    .sort((a, b) => a.from.localeCompare(b.from)).slice(0, 3);
+  const texts = top.map(e => {
+    const n = Math.round((Date.parse(e.from) - Date.parse(t)) / 864e5);
+    return "📝 " + e.name + " · " + fmt(e.from) + " · " + (n === 0 ? "today" : n === 1 ? "tomorrow" : n + " days left");
+  });
+  const key = texts.join("|");
+  if (key === tickerShown) return; // unchanged, so the scroll does not restart
+  tickerShown = key;
+  const T = $("ticker"); T.textContent = "";
+  if (!texts.length) return;
+  const w = el("div", "tk");
+  for (let r = 0; r < 4; r++) texts.forEach(x => w.appendChild(el("span", null, x)));
+  T.appendChild(w);
+};
+setInterval(() => ticker(), 60000);
+
+const baseRenderList = renderList;
+renderList = function () {
+  renderPortals();
+  if (state.cat === "All") {
+    const L = $("list"); L.textContent = ""; ticker();
+    const rows = allItems(), open = rows.filter(e => sscState(e)[0] === 0).length;
+    const note = el("div", "note", rows.length + " exams from all sections, " + open + " open for application now. Cards marked \"Notification awaited\" or \"Dates awaited\" are exam categories being watched, not confirmed vacancies.");
+    note.style.gridColumn = "1 / -1"; L.appendChild(note);
+    if (!rows.length) L.appendChild(el("div", "empty", "No exams match your search."));
+    // One section per exam family. Each can be folded with its header, and shows 6 cards until "Show all".
+    const LIMIT = 6, searching = !!state.q, jump = el("div", "chips");
+    jump.style.gridColumn = "1 / -1"; jump.style.padding = "0"; L.appendChild(jump);
+    ASEC.forEach(k => {
+      const list = rows.filter(e => (ASEC.includes(e.cat) ? e.cat : "Other") === k);
+      if (!list.length) return;
+      const st = state.asec[k] = state.asec[k] || { shut: true, full: false };
+      const nOpen = list.filter(e => sscState(e)[0] === 0).length;
+      const closed = st.shut && !searching;
+      const sec = el("div", "asec" + (closed ? " shut" : "") + (st.full || searching ? " full" : ""));
+      const h = el("button", "ahead"); h.setAttribute("aria-expanded", String(!closed));
+      h.appendChild(el("span", null, k)); h.appendChild(el("span", "cnt", list.length + " exams"));
+      if (nOpen) h.appendChild(el("span", "cnt ok", "· " + nOpen + " open now"));
+      h.appendChild(el("span", "arr", "▾"));
+      h.onclick = () => { st.shut = sec.classList.contains("shut") ? false : true; sec.classList.toggle("shut", st.shut); h.setAttribute("aria-expanded", String(!st.shut)); };
+      sec.appendChild(h);
+      const body = el("div", "abody"); list.forEach(e => body.appendChild(sscCard(e))); sec.appendChild(body);
+      if (list.length > LIMIT && !searching) {
+        const more = el("button", "amore", st.full ? "Show fewer" : "Show all " + list.length + " exams");
+        more.onclick = () => { st.full = !st.full; sec.classList.toggle("full", st.full); more.textContent = st.full ? "Show fewer" : "Show all " + list.length + " exams"; };
+        sec.appendChild(more);
+      }
+      L.appendChild(sec);
+      const j = el("button", "chip", k + " (" + list.length + ")");
+      j.onclick = () => { if (sec.classList.contains("shut")) h.click(); h.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      jump.appendChild(j);
+    });
+    return;
+  }
+  if (state.cat === "SSC" || state.cat === "UPSC" || state.cat === "Railway" || state.cat === "Banking" || state.cat === "Defence" || state.cat === "Police" || state.cat === "Teaching" || state.cat === "Other" || state.cat === "NTA") {
+    const L = $("list"); L.textContent = ""; ticker();
+    const [rows, feed] = state.cat === "UPSC" ? [upscRows(), upscFeed] : state.cat === "Railway" ? [rrbRows(), rrbFeed] : state.cat === "Banking" ? [bankRows(), bankFeed] : state.cat === "Defence" ? [defRows().filter(e => state.dsub === "All" || e.group === state.dsub), defFeed] : state.cat === "NTA" ? [ntaRows(), ntaFeed] : state.cat === "Other" ? [othRows(), othFeed] : state.cat === "Teaching" ? [teachRows(), teachFeed] : state.cat === "Police" ? [policeRows(), policeFeed] : [sscRows(), sscFeed];
+    const note = el("div", "note", rows.length + " " + state.cat + " exams. " + (feed.updatedAt
+      ? "Last fetched from " + state.cat + ": " + new Date(feed.updatedAt).toLocaleString("en-IN") + ". "
+      : "Automatic updates are not connected yet, so this is the saved list of 16 Dec 2026. ") + feed.note);
+    if (state.cat === "Police") note.textContent += " State entries are recruitment categories to watch, not confirmed vacancies. Dates fill in when the official notification is published.";
+    if (state.cat === "NTA") note.textContent += " Tentative dates are NTA's planned ones. An application shows as open only after an official notice with a deadline is found.";
+    if (state.cat === "Other") note.textContent += " Exam categories to watch are not confirmed vacancies. A deadline appears only after an official notice with dates is found.";
+    if (state.cat === "Teaching") note.textContent += " These are exam categories to watch, not confirmed applications. A deadline appears only after an official notice with dates is found.";
+    note.style.gridColumn = "1 / -1";
+    if (state.cat === "Defence") defChips(L);
+    if (state.cat === "Police") polChips(L);
+    if (state.cat === "Teaching") teachChips(L);
+    if (state.cat === "Other") othChips(L);
+    if (state.cat === "NTA") ntaChips(L);
+    L.appendChild(note);
+    rows.forEach(e => L.appendChild(sscCard(e)));
+    return;
+  }
+  baseRenderList();
+  if (state.cat === "Saved") {
+    const rows = sscRows().concat(upscRows(), rrbRows(), bankRows(), defRows().filter(e => e.group !== "NDA & CDS"), policeRows(true), teachRows(true), othRows(true), ntaRows(true)).filter(e => state.saved.has(sid(e)));
+    if (rows.length) { $("list").querySelectorAll(".empty").forEach(x => x.remove()); rows.forEach(e => $("list").appendChild(sscCard(e))); }
+  }
+};
+
+async function loadUPSC() {
+  if (!SSC_API) return;
+  try {
+    const r = await fetch(SSC_API.replace(/ssc$/, "upsc"), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.exams)) throw 0;
+    if (d.exams.length) upscFeed = { exams: d.exams.filter(x => x && typeof x.title === "string" && /^https:\/\/(www\.)?upsc\.gov\.in\//.test(x.url)), updatedAt: d.updatedAt, note: "" };
+    upscFeed.note = d.error ? "UPSC could not be reached on the last check." : "";
+    try { localStorage.setItem("examalert:upsc", JSON.stringify(upscFeed)); } catch (e) {}
+  } catch (e) { upscFeed.note = "Could not refresh UPSC dates just now."; }
+  if (state.cat === "UPSC" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+$("go").addEventListener("click", loadUPSC);
+setInterval(loadUPSC, 10 * 60000);
+loadUPSC();
+$("go").addEventListener("click", loadRailway);
+setInterval(loadRailway, 10 * 60000);
+loadRailway();
+$("go").addEventListener("click", loadBanking);
+setInterval(loadBanking, 10 * 60000);
+loadBanking();
+$("go").addEventListener("click", loadDefence);
+setInterval(loadDefence, 10 * 60000);
+loadDefence();
+$("go").addEventListener("click", loadPolice);
+setInterval(loadPolice, 10 * 60000);
+loadPolice();
+$("go").addEventListener("click", loadTeaching);
+setInterval(loadTeaching, 10 * 60000);
+loadTeaching();
+$("go").addEventListener("click", loadOthers);
+setInterval(loadOthers, 10 * 60000);
+loadOthers();
+$("go").addEventListener("click", loadNTA);
+setInterval(loadNTA, 10 * 60000);
+loadNTA();
+
+async function loadSSC() {
+  if (!SSC_API) return;
+  try {
+    const r = await fetch(SSC_API, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (!Array.isArray(d.notices)) throw 0;
+    if (d.notices.length) {
+      sscFeed = { notices: d.notices.filter(n => n && typeof n.title === "string"), updatedAt: d.updatedAt, note: "" };
+    }
+    sscFeed.note = d.error ? "SSC could not be reached on the last check." : "";
+    try { localStorage.setItem("examalert:ssc", JSON.stringify(sscFeed)); } catch (e) {}
+  } catch (e) { sscFeed.note = "Could not refresh SSC notices just now."; }
+  if (state.cat === "SSC" || state.cat === "Saved" || state.cat === "All") renderList();
+}
+$("go").addEventListener("click", loadSSC);
+setInterval(loadSSC, 10 * 60000);
+renderList();
+loadSSC();
+</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG, gbtn = document.getElementById("gbtn"), msg = document.getElementById("gmsg");
+if (cfg.apiKey) try {
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const [{ initializeApp }, A] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]);
+  const auth = A.getAuth(initializeApp(cfg));
+  const signIn = async () => {
+    msg.textContent = "";
+    try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
+    catch (e) { msg.textContent = "Login did not finish. Please try again."; }
+  };
+  gbtn.onclick = signIn;
+  A.onAuthStateChanged(auth, user => {
+    document.documentElement.classList.toggle("locked", !user);
+    gbtn.disabled = false;
+  });
+} catch (e) { msg.textContent = "Login could not load. Check your internet and reload."; }
 </script>
 </body>
 </html>
