@@ -1,6 +1,8 @@
 {
-  "updatedAt": "2026-12-15T09:06:35.862325+00:00",
-  "sourceCount": 5,
+  "updatedAt": "2026-12-17T22:32:06.751631+00:00",
+  "sourceCount": 16,
+  "attemptedSourceCount": 43,
+  "failedSourceCount": 27,
   "verifiedOpenCount": 0,
   "exams": []
 }
